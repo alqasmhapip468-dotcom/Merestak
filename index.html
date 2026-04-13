@@ -1,0 +1,4162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مرصتك - سوقك في لبنتك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green-deep: #0a3d2e;
+  --green-main: #0f5c42;
+  --green-bright: #1a8a60;
+  --green-light: #22c97e;
+  --green-glow: #2dffa0;
+  --gold: #f5c518;
+  --gold-light: #ffd700;
+  --gold-dark: #c9a227;
+  --white: #ffffff;
+  --off-white: #f0f7f4;
+  --gray-light: #e8f0ed;
+  --gray-mid: #8aab9d;
+  --dark: #061a12;
+  --dark-card: #0d2b1f;
+  --shadow-green: rgba(26,138,96,0.3);
+  --shadow-gold: rgba(245,197,24,0.4);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--dark);
+  color: var(--white);
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--green-bright); border-radius:3px; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity:0; transform:translateY(-20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity:0; transform:translateX(50px); }
+  to { opacity:1; transform:translateX(0); }
+}
+@keyframes pulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.05); }
+}
+@keyframes glow {
+  0%,100% { box-shadow: 0 0 20px var(--shadow-green); }
+  50% { box-shadow: 0 0 40px var(--green-light), 0 0 60px var(--shadow-green); }
+}
+@keyframes goldGlow {
+  0%,100% { box-shadow: 0 0 15px var(--shadow-gold); }
+  50% { box-shadow: 0 0 35px var(--gold), 0 0 55px var(--shadow-gold); }
+}
+@keyframes carDrive {
+  0% { transform: translateX(100%) scaleX(-1); opacity:0; }
+  10% { opacity:1; }
+  90% { opacity:1; }
+  100% { transform: translateX(-100%) scaleX(-1); opacity:0; }
+}
+@keyframes float {
+  0%,100% { transform:translateY(0px); }
+  50% { transform:translateY(-10px); }
+}
+@keyframes rotate360 {
+  from { transform:rotate(0deg); }
+  to { transform:rotate(360deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes buildingRise {
+  from { transform: scaleY(0); transform-origin: bottom; opacity:0; }
+  to { transform: scaleY(1); transform-origin: bottom; opacity:1; }
+}
+@keyframes twinkle {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.3; transform:scale(0.7); }
+}
+@keyframes bannerSlide {
+  0% { opacity:0; transform:translateX(60px); }
+  10% { opacity:1; transform:translateX(0); }
+  90% { opacity:1; transform:translateX(0); }
+  100% { opacity:0; transform:translateX(-60px); }
+}
+
+/* ===== NAVBAR ===== */
+#navbar {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background: rgba(6,26,18,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(26,138,96,0.3);
+  padding: 0 20px;
+  height:65px;
+  display:flex; align-items:center; justify-content:space-between;
+  animation: fadeInDown 0.6s ease;
+}
+.nav-logo {
+  font-size:1.8rem; font-weight:900;
+  background: linear-gradient(135deg, var(--green-light), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color:transparent;
+  cursor:pointer; letter-spacing:-1px;
+}
+.nav-logo span { font-size:0.75rem; display:block; font-weight:400;
+  background: linear-gradient(135deg, var(--gray-mid), var(--green-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.nav-actions { display:flex; gap:10px; align-items:center; }
+.nav-btn {
+  padding:8px 18px; border-radius:25px; border:none; cursor:pointer;
+  font-family:'Cairo',sans-serif; font-size:0.85rem; font-weight:600;
+  transition: all 0.3s ease;
+}
+.nav-btn-outline {
+  background:transparent; border:1px solid var(--green-bright); color:var(--green-light);
+}
+.nav-btn-outline:hover { background:var(--green-bright); color:var(--white); transform:translateY(-2px); }
+.nav-btn-solid {
+  background: linear-gradient(135deg, var(--green-bright), var(--green-light));
+  color:var(--white); box-shadow:0 4px 15px var(--shadow-green);
+}
+.nav-btn-solid:hover { transform:translateY(-2px); box-shadow:0 6px 20px var(--shadow-green); }
+.nav-btn-gold {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color: var(--dark); font-weight:700;
+  box-shadow: 0 4px 15px var(--shadow-gold);
+}
+.nav-btn-gold:hover { transform:translateY(-2px); box-shadow:0 6px 25px var(--shadow-gold); }
+.nav-user { display:flex; align-items:center; gap:8px; cursor:pointer; }
+.nav-avatar {
+  width:36px; height:36px; border-radius:50%;
+  background: linear-gradient(135deg, var(--green-bright), var(--green-light));
+  display:flex; align-items:center; justify-content:center; font-size:1rem;
+  border: 2px solid var(--green-light);
+}
+.premium-badge-nav {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color:var(--dark); font-size:0.65rem; padding:2px 6px; border-radius:10px;
+  font-weight:700;
+}
+
+/* ===== PAGES ===== */
+.page { display:none; min-height:100vh; padding-top:65px; }
+.page.active { display:block; }
+
+/* ===== HOME PAGE ===== */
+#page-home {}
+
+/* Banner Slider */
+#banner-section {
+  position:relative; width:100%; background:var(--dark-card);
+  overflow:hidden; min-height:300px;
+}
+.banner-container {
+  position:relative; width:100%; min-height:300px;
+  display:flex; align-items:center; justify-content:center;
+}
+.banner-slide {
+  position:absolute; top:0; left:0; right:0; bottom:0;
+  display:none; animation: bannerSlide 5s ease-in-out;
+}
+.banner-slide.active { display:flex; align-items:center; }
+.banner-slide img {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  object-fit:cover; opacity:0.6;
+}
+.banner-overlay {
+  position:absolute; top:0; left:0; right:0; bottom:0;
+  background: linear-gradient(135deg, rgba(6,26,18,0.8) 0%, rgba(15,92,66,0.4) 100%);
+}
+.banner-content {
+  position:relative; z-index:2; padding:30px 40px;
+  max-width:600px;
+}
+.banner-content h2 { font-size:1.8rem; font-weight:900; margin-bottom:10px; }
+.banner-content p { font-size:1rem; color:var(--gray-light); margin-bottom:15px; }
+.banner-wa-btn {
+  display:inline-flex; align-items:center; gap:8px;
+  background: #25D366; color:white; padding:10px 22px;
+  border-radius:25px; text-decoration:none; font-weight:700;
+  font-size:0.9rem; transition:all 0.3s;
+}
+.banner-wa-btn:hover { transform:translateY(-2px); box-shadow:0 5px 20px rgba(37,211,102,0.4); }
+.banner-dots {
+  position:absolute; bottom:15px; left:50%; transform:translateX(-50%);
+  display:flex; gap:8px; z-index:3;
+}
+.banner-dot {
+  width:8px; height:8px; border-radius:50%;
+  background:rgba(255,255,255,0.4); cursor:pointer; transition:all 0.3s;
+}
+.banner-dot.active { background:var(--green-light); width:24px; border-radius:4px; }
+.banner-empty {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  height:200px; color:var(--gray-mid); font-size:1rem;
+}
+.banner-empty .icon { font-size:3rem; margin-bottom:10px; opacity:0.4; }
+
+/* Hero Section */
+#hero {
+  padding:60px 20px 40px;
+  background: radial-gradient(ellipse at top, rgba(26,138,96,0.15) 0%, transparent 70%);
+  text-align:center;
+}
+.hero-title {
+  font-size:clamp(2rem,5vw,3.5rem); font-weight:900;
+  background: linear-gradient(135deg, var(--white), var(--green-light), var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  animation: fadeInUp 0.8s ease 0.2s both;
+  line-height:1.2;
+}
+.hero-sub {
+  font-size:1.1rem; color:var(--gray-mid); margin:10px 0 30px;
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+.search-wrapper {
+  max-width:700px; margin:0 auto 20px;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+.search-box {
+  display:flex; background:var(--dark-card);
+  border:2px solid var(--green-bright); border-radius:50px;
+  overflow:hidden; box-shadow:0 0 30px var(--shadow-green);
+  transition:all 0.3s;
+}
+.search-box:focus-within {
+  border-color:var(--green-light);
+  box-shadow:0 0 50px var(--shadow-green);
+}
+.search-box input {
+  flex:1; background:transparent; border:none; outline:none;
+  padding:16px 24px; color:var(--white); font-family:'Cairo',sans-serif;
+  font-size:1rem; direction:rtl;
+}
+.search-box input::placeholder { color:var(--gray-mid); }
+.search-btn {
+  background: linear-gradient(135deg, var(--green-bright), var(--green-light));
+  border:none; padding:0 28px; cursor:pointer; color:white;
+  font-size:1.2rem; transition:all 0.3s;
+}
+.search-btn:hover { background: linear-gradient(135deg, var(--green-light), var(--green-glow)); }
+
+/* Category Animation Zone */
+#category-anim {
+  height:180px; position:relative; overflow:hidden;
+  background: linear-gradient(180deg, transparent, rgba(6,26,18,0.5), transparent);
+  margin:10px 0;
+}
+#category-anim-content {
+  position:absolute; top:0; left:0; right:0; bottom:0;
+  display:flex; align-items:center; justify-content:center;
+  transition:opacity 0.5s;
+}
+.anim-car { width:100%; height:100%; position:relative; overflow:hidden; }
+.car-road {
+  position:absolute; bottom:30px; left:0; right:0; height:4px;
+  background: linear-gradient(90deg, transparent, var(--green-bright), transparent);
+}
+.car-svg {
+  position:absolute; bottom:34px; font-size:3.5rem;
+  animation: carDrive 4s linear infinite;
+}
+.car-stars {
+  position:absolute; top:20px; left:0; right:0;
+  display:flex; justify-content:space-around;
+}
+.car-star {
+  font-size:1rem; color:var(--gold);
+  animation: twinkle 1.5s ease-in-out infinite;
+}
+.car-star:nth-child(2) { animation-delay:0.3s; }
+.car-star:nth-child(3) { animation-delay:0.6s; }
+.car-star:nth-child(4) { animation-delay:0.9s; }
+
+.anim-real-estate { position:relative; width:100%; height:100%; overflow:hidden; }
+.building-row { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); display:flex; gap:8px; align-items:flex-end; }
+.building {
+  background: linear-gradient(180deg, var(--green-bright), var(--green-deep));
+  border-radius:4px 4px 0 0;
+  animation: buildingRise 1s ease forwards;
+}
+.building:nth-child(1) { width:40px; height:80px; animation-delay:0.1s; }
+.building:nth-child(2) { width:55px; height:120px; animation-delay:0.3s; }
+.building:nth-child(3) { width:45px; height:100px; animation-delay:0.5s; }
+.building:nth-child(4) { width:60px; height:140px; animation-delay:0.2s; }
+.building:nth-child(5) { width:40px; height:70px; animation-delay:0.4s; }
+.key-float { position:absolute; top:20px; right:30%; font-size:2.5rem; animation:float 3s ease-in-out infinite; }
+
+.anim-electronics { position:relative; width:100%; height:100%; overflow:hidden; }
+.circuit-line {
+  position:absolute; background:var(--green-light); height:2px;
+  animation: shimmer 2s linear infinite;
+  background: linear-gradient(90deg, transparent, var(--green-light), var(--green-glow), transparent);
+  background-size: 200% 100%;
+}
+.elec-icon { position:absolute; font-size:2.5rem; animation:float 2s ease-in-out infinite; }
+
+.anim-furniture { position:relative; width:100%; height:100%; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.furniture-icons { display:flex; gap:20px; font-size:3rem; }
+.furniture-icons span { animation:float 2.5s ease-in-out infinite; }
+.furniture-icons span:nth-child(2) { animation-delay:0.5s; }
+.furniture-icons span:nth-child(3) { animation-delay:1s; }
+
+.anim-jobs { position:relative; width:100%; height:100%; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:30px; }
+.job-card-anim {
+  background: var(--dark-card); border:1px solid var(--green-bright);
+  border-radius:12px; padding:15px 20px; text-align:center;
+  animation: fadeInUp 0.5s ease forwards, float 3s ease-in-out infinite;
+}
+.job-card-anim:nth-child(2) { animation-delay:0.2s, 0.5s; }
+.job-card-anim:nth-child(3) { animation-delay:0.4s, 1s; }
+.job-card-anim .job-icon { font-size:2rem; }
+.job-card-anim .job-title { font-size:0.75rem; color:var(--green-light); margin-top:5px; }
+
+.anim-default { display:flex; align-items:center; justify-content:center; gap:15px; font-size:3rem; }
+.anim-default span { animation: float 2s ease-in-out infinite; }
+.anim-default span:nth-child(2) { animation-delay:0.4s; }
+.anim-default span:nth-child(3) { animation-delay:0.8s; }
+
+/* Categories Grid */
+#categories {
+  padding:0 20px 40px;
+  animation: fadeInUp 0.8s ease 0.8s both;
+}
+.categories-title {
+  text-align:center; font-size:1.1rem; color:var(--gray-mid); margin-bottom:20px;
+}
+.cat-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(100px,1fr));
+  gap:12px; max-width:900px; margin:0 auto;
+}
+.cat-item {
+  background: var(--dark-card); border:1px solid rgba(26,138,96,0.3);
+  border-radius:16px; padding:16px 8px; text-align:center; cursor:pointer;
+  transition:all 0.3s ease; position:relative; overflow:hidden;
+}
+.cat-item::before {
+  content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+  background: linear-gradient(135deg, rgba(26,138,96,0.1), transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+.cat-item:hover { border-color:var(--green-light); transform:translateY(-5px);
+  box-shadow:0 10px 30px var(--shadow-green); }
+.cat-item:hover::before { opacity:1; }
+.cat-item.active { border-color:var(--green-light); background: rgba(26,138,96,0.2);
+  animation: glow 2s ease-in-out infinite; }
+.cat-icon { font-size:2rem; margin-bottom:6px; display:block; }
+.cat-name { font-size:0.75rem; color:var(--gray-light); font-weight:600; }
+
+/* Stats */
+#stats-bar {
+  display:flex; justify-content:center; gap:40px; padding:20px;
+  border-top:1px solid rgba(26,138,96,0.2);
+  border-bottom:1px solid rgba(26,138,96,0.2);
+  background: rgba(15,92,66,0.1);
+}
+.stat-item { text-align:center; }
+.stat-num { font-size:1.5rem; font-weight:900; color:var(--green-light); }
+.stat-label { font-size:0.75rem; color:var(--gray-mid); }
+
+/* Latest Listings */
+#latest-section { padding:40px 20px; }
+.section-header {
+  display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;
+}
+.section-title { font-size:1.4rem; font-weight:700; color:var(--white); }
+.section-title span { color:var(--green-light); }
+.see-all {
+  color:var(--green-light); font-size:0.85rem; cursor:pointer; text-decoration:none;
+  border-bottom:1px solid transparent; transition:all 0.3s;
+}
+.see-all:hover { border-color:var(--green-light); }
+
+/* Listings Grid */
+.listings-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+  gap:20px;
+}
+.listing-card {
+  background: var(--dark-card); border:1px solid rgba(26,138,96,0.2);
+  border-radius:16px; overflow:hidden; cursor:pointer;
+  transition:all 0.3s ease; animation:fadeInUp 0.6s ease both;
+  position:relative;
+}
+.listing-card:hover { transform:translateY(-8px); border-color:var(--green-bright);
+  box-shadow:0 15px 40px var(--shadow-green); }
+.listing-card.featured {
+  border:2px solid var(--gold); box-shadow:0 0 20px var(--shadow-gold);
+  animation: goldGlow 3s ease-in-out infinite;
+}
+.listing-card.featured::before {
+  content:'⭐ مميز'; position:absolute; top:10px; right:10px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color:var(--dark); font-size:0.7rem; font-weight:700;
+  padding:3px 10px; border-radius:20px; z-index:2;
+}
+.card-img {
+  width:100%; height:180px; object-fit:cover;
+  background: linear-gradient(135deg, var(--green-deep), var(--green-main));
+  display:flex; align-items:center; justify-content:center; font-size:3rem;
+  position:relative;
+}
+.card-img img { width:100%; height:100%; object-fit:cover; }
+.card-img-placeholder { font-size:3rem; }
+.card-body { padding:14px; }
+.card-title { font-size:0.95rem; font-weight:700; margin-bottom:6px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card-price { font-size:1.2rem; font-weight:900; color:var(--green-light); margin-bottom:8px; }
+.card-meta { display:flex; justify-content:space-between; font-size:0.75rem; color:var(--gray-mid); }
+.card-city { display:flex; align-items:center; gap:4px; }
+.verified-badge {
+  display:inline-flex; align-items:center; gap:3px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color:var(--dark); font-size:0.65rem; padding:2px 6px; border-radius:10px;
+  font-weight:700;
+}
+.premium-store-badge {
+  display:inline-flex; align-items:center; gap:3px;
+  background: linear-gradient(135deg, #1a1a3e, #4040ff);
+  color:white; font-size:0.65rem; padding:2px 6px; border-radius:10px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align:center; padding:60px 20px; color:var(--gray-mid);
+  grid-column: 1 / -1;
+}
+.empty-state .big-icon { font-size:4rem; margin-bottom:15px; opacity:0.4; }
+.empty-state p { font-size:1.1rem; }
+.empty-state small { font-size:0.85rem; margin-top:8px; display:block; }
+
+/* ===== SEARCH PAGE ===== */
+#page-search { padding-top:80px; }
+.search-page-wrap { display:flex; gap:20px; padding:20px; max-width:1200px; margin:0 auto; }
+.filters-sidebar {
+  width:260px; flex-shrink:0;
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.3);
+  border-radius:16px; padding:20px; height:fit-content;
+  position:sticky; top:80px;
+}
+.filters-title { font-size:1rem; font-weight:700; margin-bottom:20px; color:var(--green-light); }
+.filter-group { margin-bottom:20px; }
+.filter-label { font-size:0.8rem; color:var(--gray-mid); margin-bottom:8px; display:block; }
+.filter-select, .filter-input {
+  width:100%; background:var(--dark); border:1px solid rgba(26,138,96,0.3);
+  border-radius:8px; padding:9px 12px; color:var(--white);
+  font-family:'Cairo',sans-serif; font-size:0.85rem; outline:none;
+  transition:border 0.3s;
+}
+.filter-select:focus, .filter-input:focus { border-color:var(--green-bright); }
+.filter-range { display:flex; gap:8px; }
+.filter-range .filter-input { flex:1; }
+.filter-btn {
+  width:100%; padding:10px; background:linear-gradient(135deg, var(--green-bright), var(--green-light));
+  border:none; border-radius:8px; color:white; font-family:'Cairo',sans-serif;
+  font-weight:700; cursor:pointer; transition:all 0.3s;
+}
+.filter-btn:hover { transform:translateY(-2px); }
+.results-area { flex:1; }
+.results-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+.results-count { font-size:0.9rem; color:var(--gray-mid); }
+.sort-select {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.3);
+  border-radius:8px; padding:8px 12px; color:var(--white);
+  font-family:'Cairo',sans-serif; font-size:0.85rem; cursor:pointer;
+}
+.search-top-bar {
+  display:flex; gap:10px; margin-bottom:20px;
+}
+.search-top-bar .search-box { flex:1; }
+
+/* ===== LISTING DETAIL PAGE ===== */
+#page-listing { padding:80px 20px 40px; max-width:1100px; margin:0 auto; }
+.listing-detail-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:30px; }
+.listing-images { }
+.main-image {
+  width:100%; height:350px; border-radius:16px; overflow:hidden;
+  background:var(--dark-card); cursor:pointer; margin-bottom:12px;
+  position:relative;
+}
+.main-image img { width:100%; height:100%; object-fit:cover; transition:transform 0.3s; }
+.main-image:hover img { transform:scale(1.05); }
+.main-image-placeholder { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:5rem; }
+.thumb-strip { display:flex; gap:8px; overflow-x:auto; }
+.thumb {
+  width:70px; height:55px; border-radius:8px; overflow:hidden;
+  cursor:pointer; flex-shrink:0; border:2px solid transparent;
+  transition:all 0.3s;
+}
+.thumb.active { border-color:var(--green-light); }
+.thumb img { width:100%; height:100%; object-fit:cover; }
+.listing-info {}
+.listing-title { font-size:1.5rem; font-weight:900; margin-bottom:10px; }
+.listing-price { font-size:2rem; font-weight:900; color:var(--green-light); margin-bottom:15px; }
+.listing-meta { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+.meta-tag {
+  background:rgba(26,138,96,0.2); border:1px solid rgba(26,138,96,0.4);
+  border-radius:20px; padding:5px 14px; font-size:0.8rem; color:var(--gray-light);
+  display:flex; align-items:center; gap:5px;
+}
+.listing-desc { color:var(--gray-light); line-height:1.8; margin-bottom:20px; font-size:0.9rem; }
+.seller-box {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.3);
+  border-radius:12px; padding:15px; margin-bottom:15px;
+}
+.seller-box.verified-seller {
+  border-color:var(--gold);
+  background: linear-gradient(135deg, rgba(197,162,39,0.1), rgba(15,92,66,0.2));
+  animation: goldGlow 3s ease-in-out infinite;
+}
+.seller-name { font-weight:700; margin-bottom:4px; display:flex; align-items:center; gap:8px; }
+.seller-info { font-size:0.8rem; color:var(--gray-mid); }
+.contact-btns { display:flex; flex-direction:column; gap:10px; }
+.contact-btn {
+  padding:13px; border-radius:12px; border:none; cursor:pointer;
+  font-family:'Cairo',sans-serif; font-weight:700; font-size:0.95rem;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  transition:all 0.3s;
+}
+.wa-btn { background:#25D366; color:white; }
+.wa-btn:hover { background:#1da851; transform:translateY(-2px); }
+.call-btn { background:var(--green-bright); color:white; }
+.call-btn:hover { background:var(--green-light); transform:translateY(-2px); }
+.msg-btn { background:var(--dark-card); border:1px solid var(--green-bright); color:var(--green-light); }
+.msg-btn:hover { background:rgba(26,138,96,0.2); transform:translateY(-2px); }
+.report-btn { background:transparent; border:1px solid rgba(255,100,100,0.4); color:rgba(255,150,150,0.8); font-size:0.8rem; }
+.report-btn:hover { background:rgba(255,0,0,0.1); }
+
+/* Premium listing card */
+.listing-card.premium-listing {
+  border: 2px solid var(--gold) !important;
+  background: linear-gradient(135deg, rgba(197,162,39,0.08), var(--dark-card)) !important;
+  box-shadow: 0 0 20px rgba(245,197,24,0.25) !important;
+  animation: goldGlow 3s ease-in-out infinite !important;
+}
+.listing-card.premium-listing .card-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(197,162,39,0.15));
+  pointer-events: none;
+}
+
+/* ===== STORE PAGE ===== */
+#page-store { padding-top: 65px; min-height: 100vh; }
+.store-page-wrap { max-width: 900px; margin: 0 auto; padding: 20px 16px 60px; }
+
+.store-header-card {
+  border-radius: 20px; overflow: hidden; margin-bottom: 24px;
+  position: relative;
+}
+.store-header-card.trader-header {
+  background: linear-gradient(135deg, var(--dark-card), rgba(26,138,96,0.3));
+  border: 1px solid rgba(26,138,96,0.4);
+}
+.store-header-card.premium-header {
+  background: linear-gradient(135deg, rgba(15,10,5,0.95), rgba(80,55,10,0.6), rgba(15,92,66,0.4));
+  border: 2px solid var(--gold);
+  animation: goldGlow 4s ease-in-out infinite;
+}
+.store-header-inner { padding: 28px 24px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.store-avatar-big {
+  width: 90px; height: 90px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem; font-weight: 900;
+  border: 3px solid var(--green-light);
+  background: linear-gradient(135deg, var(--green-bright), var(--green-deep));
+}
+.store-avatar-big.premium-av {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--gold-dark), rgba(197,162,39,0.6));
+  box-shadow: 0 0 25px rgba(245,197,24,0.5);
+}
+.store-info-block { flex: 1; min-width: 0; }
+.store-name-big { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.store-name-big.gold-name {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.store-meta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; font-size: 0.82rem; color: var(--gray-mid); }
+.store-meta-row span { display: flex; align-items: center; gap: 4px; }
+.store-badges-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.store-contact-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+/* Gold particles for premium store */
+.gold-particle-1 { position:absolute; top:15%; right:10%; width:6px; height:6px; background:var(--gold); border-radius:50%; animation:twinkle 1.8s ease-in-out infinite; }
+.gold-particle-2 { position:absolute; top:60%; right:5%;  width:4px; height:4px; background:var(--gold-light); border-radius:50%; animation:twinkle 2.4s ease-in-out infinite 0.5s; }
+.gold-particle-3 { position:absolute; top:30%; left:5%;  width:5px; height:5px; background:var(--gold); border-radius:50%; animation:twinkle 2s ease-in-out infinite 1s; }
+
+.store-copy-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(26,138,96,0.15); border: 1px solid rgba(26,138,96,0.4);
+  color: var(--green-light); padding: 6px 14px; border-radius: 20px;
+  cursor: pointer; font-size: 0.8rem; font-family: 'Cairo', sans-serif;
+  transition: all 0.3s; margin-top: 10px; border: none;
+}
+.store-copy-link:hover { background: rgba(26,138,96,0.3); }
+
+.store-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.store-tab {
+  padding: 7px 16px; border-radius: 20px; background: var(--dark-card);
+  border: 1px solid rgba(26,138,96,0.3); cursor: pointer;
+  font-family: 'Cairo', sans-serif; font-size: 0.82rem; color: var(--gray-mid);
+  transition: all 0.25s;
+}
+.store-tab.active, .store-tab:hover {
+  background: linear-gradient(135deg, var(--green-bright), var(--green-light));
+  color: white; border-color: transparent;
+}
+.store-tab.active.gold-tab {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color: var(--dark);
+}
+
+/* ===== IMPROVED BANNER ===== */
+#banner-section {
+  position: relative; width: 100%;
+  background: var(--dark-card);
+  overflow: hidden; min-height: 320px;
+  border-bottom: 2px solid var(--gold);
+}
+.banner-container { position: relative; width: 100%; min-height: 320px; display: flex; align-items: center; justify-content: center; }
+.banner-slide { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: none; animation: bannerSlide 5s ease-in-out; }
+.banner-slide.active { display: flex; align-items: center; }
+.banner-slide img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
+.banner-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(6,26,18,0.85) 0%, rgba(40,28,0,0.5) 100%); }
+
+/* Gold frame for banner */
+.banner-gold-frame {
+  position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  border: 3px solid transparent;
+  background: linear-gradient(var(--dark-card), var(--dark-card)) padding-box,
+              linear-gradient(135deg, var(--gold), transparent, var(--gold)) border-box;
+}
+.banner-star-badge {
+  position: absolute; top: 14px; right: 16px; z-index: 5;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color: var(--dark); font-size: 0.75rem; font-weight: 700;
+  padding: 4px 12px; border-radius: 20px;
+  display: flex; align-items: center; gap: 4px;
+  box-shadow: 0 3px 12px rgba(245,197,24,0.5);
+}
+.banner-content { position: relative; z-index: 2; padding: 30px 40px; max-width: 650px; }
+.banner-content h2 { font-size: 1.9rem; font-weight: 900; margin-bottom: 8px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+.banner-content p { font-size: 0.95rem; color: var(--gray-light); margin-bottom: 16px; }
+
+@media(max-width:768px) {
+  #banner-section { min-height: 220px; }
+  .banner-container { min-height: 220px; }
+  .banner-content { padding: 20px; }
+  .banner-content h2 { font-size: 1.2rem; }
+  .banner-content p { display: none; }
+  .store-header-inner { flex-direction: column; text-align: center; }
+  .store-contact-row { justify-content: center; }
+  .store-avatar-big { width: 72px; height: 72px; font-size: 2rem; }
+}
+
+/* Similar Listings */
+.similar-section { padding:30px 0 0; }
+
+/* ===== AUTH PAGES ===== */
+.auth-page { max-width:500px; margin:0 auto; padding:40px 20px; }
+.auth-card {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.3);
+  border-radius:20px; padding:40px; animation:fadeInUp 0.6s ease;
+}
+.auth-logo { text-align:center; margin-bottom:30px; }
+.auth-logo .logo-big {
+  font-size:2.5rem; font-weight:900;
+  background: linear-gradient(135deg, var(--green-light), var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.auth-title { font-size:1.3rem; font-weight:700; text-align:center; margin-bottom:5px; }
+.auth-sub { font-size:0.85rem; color:var(--gray-mid); text-align:center; margin-bottom:25px; }
+.form-group { margin-bottom:16px; }
+.form-label { font-size:0.85rem; color:var(--gray-mid); margin-bottom:6px; display:block; }
+.form-input {
+  width:100%; background:var(--dark); border:1px solid rgba(26,138,96,0.3);
+  border-radius:10px; padding:12px 16px; color:var(--white);
+  font-family:'Cairo',sans-serif; font-size:0.9rem; outline:none; transition:border 0.3s;
+}
+.form-input:focus { border-color:var(--green-bright); box-shadow:0 0 15px var(--shadow-green); }
+.account-type-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.type-btn {
+  padding:14px; border:2px solid rgba(26,138,96,0.3); border-radius:12px;
+  background:var(--dark); color:var(--gray-light); cursor:pointer;
+  text-align:center; transition:all 0.3s; font-family:'Cairo',sans-serif;
+}
+.type-btn:hover, .type-btn.active {
+  border-color:var(--green-bright); background:rgba(26,138,96,0.2);
+  color:var(--white);
+}
+.type-btn .type-icon { font-size:2rem; display:block; margin-bottom:5px; }
+.submit-btn {
+  width:100%; padding:14px; background:linear-gradient(135deg, var(--green-bright), var(--green-light));
+  border:none; border-radius:12px; color:white; font-family:'Cairo',sans-serif;
+  font-size:1rem; font-weight:700; cursor:pointer; transition:all 0.3s;
+  box-shadow:0 5px 20px var(--shadow-green);
+}
+.submit-btn:hover { transform:translateY(-2px); box-shadow:0 8px 25px var(--shadow-green); }
+.auth-switch { text-align:center; margin-top:20px; font-size:0.85rem; color:var(--gray-mid); }
+.auth-link { color:var(--green-light); cursor:pointer; font-weight:600; }
+.auth-link:hover { text-decoration:underline; }
+.welcome-back-msg {
+  background: linear-gradient(135deg, rgba(26,138,96,0.3), rgba(26,138,96,0.1));
+  border:1px solid var(--green-light); border-radius:12px; padding:12px 16px;
+  text-align:center; color:var(--green-light); font-weight:600; margin-bottom:20px;
+  animation: fadeInDown 0.5s ease;
+}
+
+/* ===== POST PAGE ===== */
+#page-post { max-width:750px; margin:0 auto; padding:80px 20px 40px; }
+.post-card {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.3);
+  border-radius:20px; padding:35px; animation:fadeInUp 0.6s ease;
+}
+.post-title { font-size:1.5rem; font-weight:900; margin-bottom:5px; }
+.post-sub { color:var(--gray-mid); font-size:0.9rem; margin-bottom:30px; }
+.cat-select-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px; }
+.cat-select-item {
+  padding:12px; border:2px solid rgba(26,138,96,0.3); border-radius:12px;
+  background:var(--dark); cursor:pointer; text-align:center; transition:all 0.3s;
+}
+.cat-select-item:hover, .cat-select-item.active {
+  border-color:var(--green-bright); background:rgba(26,138,96,0.2);
+}
+.cat-select-item .cs-icon { font-size:1.8rem; display:block; }
+.cat-select-item .cs-name { font-size:0.75rem; color:var(--gray-light); margin-top:5px; }
+.image-upload-area {
+  border:2px dashed rgba(26,138,96,0.4); border-radius:12px; padding:30px;
+  text-align:center; cursor:pointer; transition:all 0.3s; margin-bottom:16px;
+}
+.image-upload-area:hover { border-color:var(--green-light); background:rgba(26,138,96,0.05); }
+.uploaded-images { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.uploaded-img {
+  width:80px; height:80px; border-radius:8px; object-fit:cover;
+  border:2px solid rgba(26,138,96,0.3); position:relative;
+}
+.featured-offer {
+  background: linear-gradient(135deg, rgba(197,162,39,0.15), rgba(15,92,66,0.2));
+  border:1px solid var(--gold); border-radius:12px; padding:15px; margin-top:20px;
+  display:flex; align-items:center; gap:12px;
+}
+.featured-offer-icon { font-size:2rem; }
+.featured-offer-text .ft { font-weight:700; color:var(--gold); }
+.featured-offer-text .fs { font-size:0.8rem; color:var(--gray-mid); }
+.featured-offer-btn {
+  margin-right:auto; padding:8px 16px;
+  background:linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  border:none; border-radius:20px; cursor:pointer;
+  color:var(--dark); font-weight:700; font-family:'Cairo',sans-serif;
+}
+
+/* ===== PRICING PAGE ===== */
+#page-pricing { padding:80px 20px 40px; }
+.pricing-hero { text-align:center; margin-bottom:50px; }
+.pricing-hero h1 { font-size:2.5rem; font-weight:900; }
+.pricing-hero p { color:var(--gray-mid); margin-top:10px; }
+.pricing-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:25px; max-width:1000px; margin:0 auto 40px; }
+.pricing-card {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.3);
+  border-radius:20px; padding:30px; text-align:center;
+  transition:all 0.3s ease; animation:fadeInUp 0.6s ease both;
+  position:relative; overflow:hidden;
+}
+.pricing-card:hover { transform:translateY(-8px); }
+.pricing-card.popular {
+  border:2px solid var(--green-light); box-shadow:0 0 30px var(--shadow-green);
+  animation:glow 3s ease-in-out infinite;
+}
+.pricing-card.premium {
+  border:2px solid var(--gold); box-shadow:0 0 30px var(--shadow-gold);
+  background: linear-gradient(135deg, rgba(197,162,39,0.1), rgba(15,92,66,0.2));
+  animation:goldGlow 3s ease-in-out infinite;
+}
+.plan-badge {
+  position:absolute; top:15px; right:15px; padding:3px 10px;
+  border-radius:20px; font-size:0.7rem; font-weight:700;
+}
+.popular-badge { background:var(--green-light); color:var(--dark); }
+.premium-badge-tag {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  color:var(--dark);
+}
+.plan-name { font-size:1.3rem; font-weight:700; margin-bottom:5px; }
+.plan-price { font-size:2.2rem; font-weight:900; margin:15px 0; }
+.plan-price .currency { font-size:1rem; font-weight:400; color:var(--gray-mid); }
+.plan-features { list-style:none; margin:20px 0; text-align:right; }
+.plan-features li {
+  padding:8px 0; border-bottom:1px solid rgba(26,138,96,0.1);
+  font-size:0.85rem; display:flex; align-items:center; gap:8px;
+}
+.plan-features li .fi { font-size:1rem; }
+.plan-btn {
+  width:100%; padding:12px; border:none; border-radius:12px; cursor:pointer;
+  font-family:'Cairo',sans-serif; font-weight:700; font-size:0.95rem; transition:all 0.3s;
+}
+.plan-btn-outline { background:transparent; border:2px solid var(--green-bright); color:var(--green-light); }
+.plan-btn-green { background:linear-gradient(135deg, var(--green-bright), var(--green-light)); color:white; }
+.plan-btn-gold { background:linear-gradient(135deg, var(--gold-dark), var(--gold-light)); color:var(--dark); }
+.plan-btn:hover { transform:translateY(-2px); }
+
+/* ===== DASHBOARD PAGE ===== */
+#page-dashboard { padding:80px 20px 40px; max-width:1100px; margin:0 auto; }
+.dash-grid { display:grid; grid-template-columns:240px 1fr; gap:25px; }
+.dash-sidebar {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.3);
+  border-radius:16px; padding:20px; height:fit-content; position:sticky; top:80px;
+}
+.dash-profile { text-align:center; margin-bottom:25px; }
+.dash-avatar {
+  width:70px; height:70px; border-radius:50%; margin:0 auto 10px;
+  background: linear-gradient(135deg, var(--green-bright), var(--green-light));
+  display:flex; align-items:center; justify-content:center; font-size:2rem;
+  border:3px solid var(--green-light);
+}
+.dash-avatar.premium-avatar {
+  border-color:var(--gold); box-shadow:0 0 20px var(--shadow-gold);
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  animation: goldGlow 3s ease-in-out infinite;
+}
+.dash-name { font-weight:700; margin-bottom:4px; }
+.dash-type { font-size:0.8rem; color:var(--gray-mid); }
+.dash-nav { list-style:none; }
+.dash-nav li {
+  padding:10px 12px; border-radius:10px; cursor:pointer; margin-bottom:4px;
+  font-size:0.9rem; display:flex; align-items:center; gap:10px;
+  transition:all 0.3s; color:var(--gray-mid);
+}
+.dash-nav li:hover, .dash-nav li.active {
+  background:rgba(26,138,96,0.2); color:var(--white);
+}
+.dash-main {}
+.dash-section { display:none; }
+.dash-section.active { display:block; }
+.stats-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:15px; margin-bottom:25px; }
+.stat-card {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.2);
+  border-radius:12px; padding:15px; text-align:center;
+  animation:fadeInUp 0.4s ease both;
+}
+.stat-card .sc-num { font-size:1.8rem; font-weight:900; color:var(--green-light); }
+.stat-card .sc-label { font-size:0.75rem; color:var(--gray-mid); }
+
+/* PREMIUM STORE PAGE */
+.premium-store-page {
+  background: linear-gradient(135deg, var(--dark) 0%, rgba(197,162,39,0.05) 50%, var(--dark) 100%);
+}
+.store-header {
+  position:relative; height:250px; border-radius:20px; overflow:hidden; margin-bottom:30px;
+  border:2px solid var(--gold);
+  background: linear-gradient(135deg, rgba(197,162,39,0.2), rgba(15,92,66,0.4));
+}
+.store-header-bg { position:absolute; inset:0; opacity:0.3; }
+.store-header-content { position:relative; z-index:2; padding:30px; display:flex; align-items:flex-end; height:100%; }
+.store-logo-big {
+  width:100px; height:100px; border-radius:50%; border:4px solid var(--gold);
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+  display:flex; align-items:center; justify-content:center; font-size:2.5rem;
+  box-shadow:0 0 30px var(--shadow-gold); margin-left:20px;
+}
+.store-title { font-size:2rem; font-weight:900; }
+.store-verified { color:var(--gold); font-size:0.9rem; display:flex; align-items:center; gap:6px; }
+.gold-particles {
+  position:absolute; top:0; left:0; right:0; bottom:0; pointer-events:none; overflow:hidden;
+}
+.gold-particle {
+  position:absolute; width:4px; height:4px; background:var(--gold);
+  border-radius:50%; animation: twinkle 2s ease-in-out infinite;
+}
+
+/* ===== ADMIN PAGE ===== */
+#page-admin { padding:80px 20px 40px; max-width:1200px; margin:0 auto; }
+.admin-header {
+  background: linear-gradient(135deg, var(--dark-card), rgba(26,138,96,0.2));
+  border:1px solid var(--green-bright); border-radius:20px; padding:25px;
+  margin-bottom:30px; display:flex; align-items:center; justify-content:space-between;
+  animation:fadeInDown 0.6s ease;
+}
+.admin-welcome { }
+.admin-welcome h1 { font-size:1.8rem; font-weight:900; color:var(--green-light); }
+.admin-welcome p { color:var(--gray-mid); font-size:0.9rem; }
+.admin-badge {
+  background: linear-gradient(135deg, var(--green-bright), var(--green-light));
+  padding:10px 20px; border-radius:25px; font-weight:700; font-size:0.9rem;
+}
+.admin-tabs { display:flex; gap:8px; margin-bottom:25px; flex-wrap:wrap; }
+.admin-tab {
+  padding:8px 18px; border-radius:25px; background:var(--dark-card);
+  border:1px solid rgba(26,138,96,0.3); cursor:pointer; font-family:'Cairo',sans-serif;
+  font-size:0.85rem; transition:all 0.3s; color:var(--gray-mid);
+}
+.admin-tab:hover, .admin-tab.active {
+  background: linear-gradient(135deg, var(--green-bright), var(--green-light));
+  color:white; border-color:transparent;
+}
+.admin-panel { display:none; }
+.admin-panel.active { display:block; animation:fadeInUp 0.4s ease; }
+.admin-stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:15px; margin-bottom:25px; }
+.admin-stat-card {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.2);
+  border-radius:12px; padding:20px; text-align:center; position:relative; overflow:hidden;
+}
+.admin-stat-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--green-bright), var(--green-light));
+}
+.as-num { font-size:2rem; font-weight:900; color:var(--green-light); }
+.as-label { font-size:0.8rem; color:var(--gray-mid); }
+.admin-table {
+  width:100%; border-collapse:collapse;
+  background:var(--dark-card); border-radius:12px; overflow:hidden;
+}
+.admin-table th {
+  background:rgba(26,138,96,0.2); padding:12px 15px; text-align:right;
+  font-size:0.85rem; color:var(--green-light); font-weight:600;
+}
+.admin-table td {
+  padding:12px 15px; border-bottom:1px solid rgba(26,138,96,0.1);
+  font-size:0.85rem; color:var(--gray-light);
+}
+.admin-table tr:hover td { background:rgba(26,138,96,0.05); }
+.admin-action-btn {
+  padding:4px 12px; border-radius:15px; border:none; cursor:pointer;
+  font-family:'Cairo',sans-serif; font-size:0.75rem; font-weight:600; transition:all 0.2s;
+}
+.btn-approve { background:rgba(26,138,96,0.3); color:var(--green-light); }
+.btn-approve:hover { background:var(--green-bright); color:white; }
+.btn-delete { background:rgba(255,50,50,0.2); color:#ff8080; }
+.btn-delete:hover { background:rgba(255,50,50,0.4); }
+.btn-feature { background:rgba(245,197,24,0.2); color:var(--gold); }
+.btn-feature:hover { background:rgba(245,197,24,0.4); }
+
+/* Banner Management */
+.banner-add-form {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.3);
+  border-radius:16px; padding:25px; margin-bottom:25px;
+}
+.banner-add-form h3 { font-size:1.1rem; font-weight:700; margin-bottom:20px; color:var(--green-light); }
+.banner-preview-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:15px; }
+.banner-preview-item {
+  background:var(--dark); border:1px solid rgba(26,138,96,0.2);
+  border-radius:12px; overflow:hidden; position:relative;
+}
+.banner-preview-item img { width:100%; height:140px; object-fit:cover; opacity:0.7; }
+.banner-preview-item .bpi-info { padding:10px; }
+.banner-preview-item .bpi-desc { font-size:0.8rem; color:var(--gray-light); }
+.banner-preview-item .bpi-phone { font-size:0.75rem; color:var(--green-light); }
+.banner-del-btn {
+  position:absolute; top:8px; left:8px; background:rgba(255,50,50,0.8);
+  border:none; border-radius:50%; width:28px; height:28px; cursor:pointer;
+  color:white; font-size:0.8rem;
+}
+
+/* ===== VERIFY PAGE ===== */
+#page-verify { max-width:600px; margin:0 auto; padding:80px 20px 40px; }
+
+/* ===== MESSAGES ===== */
+#page-messages { padding:80px 20px 40px; max-width:1000px; margin:0 auto; }
+.messages-layout { display:grid; grid-template-columns:280px 1fr; gap:20px; height:calc(100vh - 150px); }
+.messages-list {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.2);
+  border-radius:16px; overflow:hidden; display:flex; flex-direction:column;
+}
+.messages-list-header { padding:15px; border-bottom:1px solid rgba(26,138,96,0.2); font-weight:700; }
+.conversation-item {
+  padding:12px 15px; border-bottom:1px solid rgba(26,138,96,0.1);
+  cursor:pointer; transition:all 0.2s; display:flex; gap:10px; align-items:center;
+}
+.conversation-item:hover, .conversation-item.active { background:rgba(26,138,96,0.15); }
+.conv-avatar { width:40px; height:40px; border-radius:50%; background:var(--green-main); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+.conv-info { flex:1; min-width:0; }
+.conv-name { font-weight:600; font-size:0.9rem; }
+.conv-last { font-size:0.75rem; color:var(--gray-mid); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.chat-window {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.2);
+  border-radius:16px; display:flex; flex-direction:column;
+}
+.chat-header { padding:15px 20px; border-bottom:1px solid rgba(26,138,96,0.2); display:flex; align-items:center; gap:12px; }
+.chat-messages { flex:1; padding:15px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+.chat-msg { max-width:70%; padding:10px 14px; border-radius:12px; font-size:0.9rem; }
+.chat-msg.sent { background:rgba(26,138,96,0.3); border:1px solid rgba(26,138,96,0.4); margin-right:auto; border-radius:12px 12px 4px 12px; }
+.chat-msg.received { background:var(--dark); border:1px solid rgba(26,138,96,0.2); margin-left:auto; border-radius:12px 12px 12px 4px; }
+.chat-input-wrap { padding:15px; border-top:1px solid rgba(26,138,96,0.2); display:flex; gap:10px; }
+.chat-input { flex:1; background:var(--dark); border:1px solid rgba(26,138,96,0.3); border-radius:25px; padding:10px 16px; color:white; font-family:'Cairo',sans-serif; outline:none; }
+.chat-send { background:linear-gradient(135deg, var(--green-bright), var(--green-light)); border:none; border-radius:50%; width:40px; height:40px; cursor:pointer; color:white; font-size:1rem; }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position:fixed; top:0; left:0; right:0; bottom:0; z-index:2000;
+  background:rgba(0,0,0,0.8); backdrop-filter:blur(5px);
+  display:none; align-items:center; justify-content:center; padding:20px;
+}
+.modal-overlay.active { display:flex; }
+.modal {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.4);
+  border-radius:20px; padding:30px; max-width:500px; width:100%;
+  animation:fadeInUp 0.4s ease; position:relative;
+}
+.modal-close {
+  position:absolute; top:15px; left:15px; background:rgba(255,255,255,0.1);
+  border:none; color:white; width:32px; height:32px; border-radius:50%;
+  cursor:pointer; font-size:1rem;
+}
+.modal h2 { font-size:1.3rem; font-weight:700; margin-bottom:15px; }
+.modal p { color:var(--gray-mid); font-size:0.9rem; line-height:1.7; }
+
+/* ===== TOAST ===== */
+#toast {
+  position:fixed; bottom:30px; right:30px; z-index:3000;
+  background:var(--dark-card); border:1px solid var(--green-light);
+  border-radius:12px; padding:14px 20px; font-size:0.9rem;
+  box-shadow:0 5px 30px var(--shadow-green);
+  transform:translateY(100px); opacity:0; transition:all 0.4s ease;
+  max-width:350px;
+}
+#toast.show { transform:translateY(0); opacity:1; }
+#toast.error { border-color:#ff6060; }
+#toast.success { border-color:var(--green-light); }
+#toast.gold { border-color:var(--gold); }
+
+/* ===== CHECKOUT PAGE ===== */
+#page-checkout { max-width:600px; margin:0 auto; padding:80px 20px 40px; }
+.checkout-card { background:var(--dark-card); border:1px solid rgba(26,138,96,0.3); border-radius:20px; padding:35px; animation:fadeInUp 0.6s ease; }
+.payment-option { border:2px solid rgba(26,138,96,0.3); border-radius:12px; padding:18px; cursor:pointer; margin-bottom:12px; display:flex; align-items:center; gap:15px; transition:all 0.3s; }
+.payment-option:hover, .payment-option.selected { border-color:var(--green-light); background:rgba(26,138,96,0.1); }
+.payment-icon { font-size:2rem; }
+.payment-name { font-weight:700; }
+.payment-desc { font-size:0.8rem; color:var(--gray-mid); }
+
+/* ===== UTILITY ===== */
+.hidden { display:none !important; }
+.text-center { text-align:center; }
+.text-gold { color:var(--gold); }
+.text-green { color:var(--green-light); }
+.text-gray { color:var(--gray-mid); }
+.mt-10 { margin-top:10px; }
+.mt-20 { margin-top:20px; }
+.mb-20 { margin-bottom:20px; }
+.divider { height:1px; background:rgba(26,138,96,0.2); margin:20px 0; }
+.badge-row { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+.lang-toggle { display:flex; gap:5px; }
+.lang-btn { padding:4px 10px; border-radius:15px; border:1px solid rgba(26,138,96,0.4); background:transparent; color:var(--gray-mid); cursor:pointer; font-size:0.75rem; font-family:'Cairo',sans-serif; }
+.lang-btn.active { background:var(--green-bright); color:white; border-color:var(--green-bright); }
+
+/* Image lightbox */
+.lightbox { position:fixed; top:0; left:0; right:0; bottom:0; z-index:4000; background:rgba(0,0,0,0.95); display:none; align-items:center; justify-content:center; }
+.lightbox.active { display:flex; }
+.lightbox img { max-width:90vw; max-height:90vh; object-fit:contain; border-radius:8px; }
+.lightbox-close { position:absolute; top:20px; right:20px; background:rgba(255,255,255,0.2); border:none; color:white; width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:1.2rem; }
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  background:transparent; border:none;
+  color:var(--gray-mid); padding:6px 0; 
+  cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.9rem;
+  transition:all 0.25s; margin-bottom:16px;
+  letter-spacing:0.2px;
+}
+.back-btn::before {
+  content:''; display:inline-block;
+  width:28px; height:28px; border-radius:50%;
+  background:rgba(26,138,96,0.15); border:1px solid rgba(26,138,96,0.35);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322c97e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E");
+  background-size:18px; background-repeat:no-repeat; background-position:center;
+  flex-shrink:0; transition:all 0.25s;
+}
+.back-btn:hover { color:var(--green-light); }
+.back-btn:hover::before { background-color:rgba(26,138,96,0.3); transform:translateX(-3px); }
+
+/* ===== SETTINGS PANEL ===== */
+#settings-panel {
+  position:fixed; top:0; left:0; right:0; bottom:0; z-index:1500;
+  background:rgba(0,0,0,0.7); backdrop-filter:blur(8px);
+  display:none; align-items:center; justify-content:center;
+}
+#settings-panel.open { display:flex; }
+.settings-card {
+  background:var(--dark-card); border:1px solid rgba(26,138,96,0.4);
+  border-radius:20px; padding:30px; width:90%; max-width:400px;
+  animation:fadeInUp 0.4s ease; position:relative;
+}
+.settings-card h2 { font-size:1.2rem; font-weight:700; margin-bottom:20px; color:var(--green-light); }
+.settings-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 0; border-bottom:1px solid rgba(26,138,96,0.1);
+  cursor:pointer; transition:all 0.2s;
+}
+.settings-item:hover { padding-right:6px; }
+.settings-item:last-child { border-bottom:none; }
+.settings-item-label { display:flex; align-items:center; gap:10px; font-size:0.9rem; }
+.settings-item-icon { font-size:1.2rem; width:30px; text-align:center; }
+.settings-item-arrow { color:var(--gray-mid); font-size:1.1rem; }
+.settings-close { position:absolute; top:15px; left:15px; background:rgba(255,255,255,0.1); border:none; color:white; width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:1rem; }
+.settings-logout-btn { width:100%; padding:12px; margin-top:15px; background:rgba(255,50,50,0.15); border:1px solid rgba(255,50,50,0.4); border-radius:12px; color:#ff8080; font-family:'Cairo',sans-serif; font-size:0.9rem; font-weight:700; cursor:pointer; transition:all 0.3s; }
+.settings-logout-btn:hover { background:rgba(255,50,50,0.3); }
+
+/* Settings gear icon in navbar */
+.nav-settings-btn {
+  background:rgba(26,138,96,0.2); border:1px solid rgba(26,138,96,0.4);
+  color:var(--green-light); width:36px; height:36px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:all 0.3s; font-size:1rem;
+}
+.nav-settings-btn:hover { background:rgba(26,138,96,0.4); transform:rotate(45deg); }
+
+/* ===== MOBILE BOTTOM NAV ===== */
+#mobile-bottom-nav {
+  display:none;
+  position:fixed; bottom:0; left:0; right:0; z-index:999;
+  background:rgba(6,26,18,0.97); backdrop-filter:blur(20px);
+  border-top:1px solid rgba(26,138,96,0.3);
+  padding:8px 0 env(safe-area-inset-bottom,8px);
+  grid-template-columns:repeat(5,1fr);
+}
+.mob-nav-item {
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  cursor:pointer; padding:6px 4px; transition:all 0.2s;
+  color:var(--gray-mid); font-size:0.6rem; font-weight:600;
+  border:none; background:transparent; font-family:'Cairo',sans-serif;
+}
+.mob-nav-item:active { transform:scale(0.92); }
+.mob-nav-item.active { color:var(--green-light); }
+.mob-nav-icon { font-size:1.4rem; line-height:1; }
+
+@media(max-width:768px) {
+  #mobile-bottom-nav { display:grid; }
+  body { padding-bottom:65px; }
+  /* Hide desktop nav buttons on mobile */
+  #nav-actions .nav-btn-outline,
+  #nav-actions .nav-btn-solid { display:none; }
+  /* Search page mobile: stack vertically */
+  .search-page-wrap { flex-direction:column; padding:12px; gap:12px; }
+  .filters-sidebar { width:100%; position:static; border-radius:12px; padding:14px; }
+  .filters-sidebar .filter-group { margin-bottom:10px; }
+  /* Compact category grid on mobile */
+  .cat-grid { grid-template-columns:repeat(4,1fr); gap:8px; padding:0 4px; }
+  .cat-item { padding:10px 4px; border-radius:12px; }
+  .cat-icon { font-size:1.6rem; margin-bottom:4px; }
+  .cat-name { font-size:0.62rem; }
+  /* Listings grid 2 cols on mobile */
+  .listings-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+  .card-img { height:130px; }
+  .card-title { font-size:0.82rem; }
+  .card-price { font-size:1rem; }
+  /* Stats bar compact */
+  #stats-bar { gap:12px; padding:14px 10px; flex-wrap:wrap; justify-content:center; }
+  .stat-num { font-size:1.2rem; }
+  /* Hero compact */
+  #hero { padding:30px 16px 24px; }
+  .hero-title { font-size:1.9rem; }
+  .hero-sub { font-size:0.9rem; }
+  .search-box input { padding:12px 16px; font-size:0.9rem; }
+  .search-btn { padding:0 18px; font-size:1rem; }
+  /* Banner mobile */
+  .banner-content { padding:16px 20px; }
+  .banner-content h2 { font-size:1.1rem; }
+  .banner-content p { font-size:0.8rem; display:none; }
+  #banner-section { min-height:180px; }
+  .banner-container { min-height:180px; }
+  /* Auth pages */
+  .auth-page { padding:20px 14px; }
+  .auth-card { padding:24px 18px; border-radius:16px; }
+  /* Post page */
+  #page-post > div { padding:80px 12px 40px; }
+  .post-card { padding:20px 16px; }
+  .cat-select-grid { grid-template-columns:repeat(3,1fr); gap:8px; }
+  /* Dashboard mobile */
+  .dash-grid { grid-template-columns:1fr; gap:14px; }
+  .dash-sidebar { border-radius:12px; padding:14px; }
+  .dash-nav li { padding:8px 10px; font-size:0.85rem; }
+  /* Listing detail mobile */
+  .listing-detail-grid { grid-template-columns:1fr; gap:16px; }
+  .main-image { height:240px; }
+  .listing-title { font-size:1.2rem; }
+  .listing-price { font-size:1.5rem; }
+  /* Admin mobile */
+  .admin-header { flex-direction:column; gap:10px; text-align:center; }
+  .admin-tabs { gap:4px; }
+  .admin-tab { padding:6px 10px; font-size:0.75rem; }
+  .admin-stats { grid-template-columns:repeat(2,1fr); }
+  /* Pricing mobile */
+  .pricing-grid { grid-template-columns:1fr; padding:0 14px; }
+  .pricing-hero h1 { font-size:1.8rem; }
+  /* Messages mobile: stack */
+  .messages-layout { grid-template-columns:1fr; height:auto; }
+  .chat-window { height:400px; }
+  /* Navbar */
+  #navbar { padding:0 12px; height:58px; }
+  .nav-logo { font-size:1.4rem; }
+  .nav-logo span { display:none; }
+  .nav-btn-gold { padding:6px 12px; font-size:0.78rem; }
+}
+@media(min-width:769px) and (max-width:1024px) {
+  .listings-grid { grid-template-columns:repeat(3,1fr); }
+  .cat-grid { grid-template-columns:repeat(5,1fr); }
+  .dash-grid { grid-template-columns:200px 1fr; }
+}
+
+/* Page footer */
+#footer {
+  background:var(--dark-card); border-top:1px solid rgba(26,138,96,0.2);
+  padding:30px 20px; text-align:center; color:var(--gray-mid); font-size:0.85rem;
+  margin-top:40px;
+}
+.footer-logo { font-size:1.5rem; font-weight:900; background:linear-gradient(135deg, var(--green-light), var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px; }
+
+/* ===== VERIFIED STORE SPECIAL DESIGN ===== */
+.gold-border-card {
+  border:2px solid var(--gold) !important;
+  background: linear-gradient(135deg, rgba(197,162,39,0.08), rgba(15,92,66,0.2)) !important;
+}
+.gold-text { background:linear-gradient(135deg, var(--gold-dark), var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="showPage('home')">
+    مرصتك
+    <span>سوقك في لبنتك</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('ar')">العربية</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    </div>
+    <div class="nav-settings-btn" onclick="openSettings()" title="الإعدادات">⚙️</div>
+  </div>
+  <div class="nav-actions" id="nav-actions">
+    <button class="nav-btn nav-btn-outline" onclick="showPage('login')" id="btn-login">تسجيل الدخول</button>
+    <button class="nav-btn nav-btn-solid" onclick="showPage('register')" id="btn-register">إنشاء حساب</button>
+    <button class="nav-btn nav-btn-gold" onclick="requireLogin('post')">+ أضف إعلانك</button>
+  </div>
+</nav>
+
+<!-- PAGES CONTAINER -->
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="page-home" class="page active">
+
+  <!-- BANNER SLIDER -->
+  <div id="banner-section">
+    <div class="banner-container" id="bannerContainer">
+      <div class="banner-empty" id="bannerEmpty">
+        <div class="icon">📢</div>
+        <p>لا توجد إعلانات مميزة حالياً</p>
+        <small>تواصل مع الإدارة لإضافة إعلانك المميز</small>
+      </div>
+    </div>
+    <div class="banner-dots" id="bannerDots"></div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <h1 class="hero-title">مرصتك 🇲🇷</h1>
+    <p class="hero-sub">سوقك في لبنتك — البيع والشراء في موريتانيا</p>
+    <div class="search-wrapper">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن سيارة، شقة، هاتف..." onkeydown="if(event.key==='Enter')doSearch()">
+        <button class="search-btn" onclick="doSearch()">🔍</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY ANIMATION ZONE -->
+  <div id="category-anim">
+    <div id="category-anim-content">
+      <div class="anim-default">
+        <span>🚗</span><span>🏠</span><span>📱</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section id="categories">
+    <p class="categories-title">تصفح حسب الفئة</p>
+    <div class="cat-grid">
+      <div class="cat-item" onclick="selectCategory('cars')" data-cat="cars"><span class="cat-icon">🚗</span><span class="cat-name">سيارات</span></div>
+      <div class="cat-item" onclick="selectCategory('realestate')" data-cat="realestate"><span class="cat-icon">🏠</span><span class="cat-name">عقارات</span></div>
+      <div class="cat-item" onclick="selectCategory('electronics')" data-cat="electronics"><span class="cat-icon">📱</span><span class="cat-name">إلكترونيات</span></div>
+      <div class="cat-item" onclick="selectCategory('furniture')" data-cat="furniture"><span class="cat-icon">🛋️</span><span class="cat-name">أثاث</span></div>
+      <div class="cat-item" onclick="selectCategory('jobs')" data-cat="jobs"><span class="cat-icon">💼</span><span class="cat-name">وظائف</span></div>
+      <div class="cat-item" onclick="selectCategory('clothes')" data-cat="clothes"><span class="cat-icon">👗</span><span class="cat-name">ملابس</span></div>
+      <div class="cat-item" onclick="selectCategory('animals')" data-cat="animals"><span class="cat-icon">🐄</span><span class="cat-name">حيوانات</span></div>
+      <div class="cat-item" onclick="selectCategory('services')" data-cat="services"><span class="cat-icon">🔧</span><span class="cat-name">خدمات</span></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div id="stats-bar">
+    <div class="stat-item"><div class="stat-num" id="statListings">0</div><div class="stat-label">إعلان نشط</div></div>
+    <div class="stat-item"><div class="stat-num" id="statUsers">0</div><div class="stat-label">مستخدم مسجل</div></div>
+    <div class="stat-item"><div class="stat-num" id="statVisits">0</div><div class="stat-label">زيارة اليوم</div></div>
+  </div>
+
+  <!-- LATEST LISTINGS -->
+  <section id="latest-section">
+    <div class="section-header">
+      <h2 class="section-title">أحدث <span>الإعلانات</span></h2>
+      <a class="see-all" onclick="showPage('search')">عرض الكل ←</a>
+    </div>
+    <div class="listings-grid" id="homeListings">
+      <div class="empty-state">
+        <div class="big-icon">📋</div>
+        <p>لا توجد إعلانات بعد</p>
+        <small>كن أول من ينشر إعلانه!</small>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer">
+    <div class="footer-logo">مرصتك</div>
+    <p>© 2026 مرصتك — جميع الحقوق محفوظة</p>
+    <p style="margin-top:5px;">تواصل مع الإدارة: <a href="https://wa.me/22248877092" style="color:var(--green-light);">WhatsApp</a></p>
+  </div>
+</div>
+
+<!-- ==================== SEARCH PAGE ==================== -->
+<div id="page-search" class="page">
+  <div style="padding:80px 20px 0;">
+    <button class="back-btn" onclick="showPage('home')">رجوع للرئيسية</button>
+  </div>
+  <div class="search-page-wrap">
+    <aside class="filters-sidebar">
+      <h3 class="filters-title">🎯 الفلاتر</h3>
+      <div class="filter-group">
+        <label class="filter-label">المدينة</label>
+        <select class="filter-select" id="filterCity">
+          <option value="">كل المدن</option>
+          <option>نواكشوط</option><option>نواذيبو</option><option>روصو</option>
+          <option>كيفة</option><option>سيلبابي</option><option>أطار</option>
+          <option>كيهيدي</option><option>تيجيكجة</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">الفئة</label>
+        <select class="filter-select" id="filterCat">
+          <option value="">كل الفئات</option>
+          <option value="cars">سيارات</option>
+          <option value="realestate">عقارات</option>
+          <option value="electronics">إلكترونيات</option>
+          <option value="furniture">أثاث</option>
+          <option value="jobs">وظائف</option>
+          <option value="clothes">ملابس</option>
+          <option value="animals">حيوانات</option>
+          <option value="services">خدمات</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">الحالة</label>
+        <select class="filter-select" id="filterCondition">
+          <option value="">الكل</option>
+          <option value="new">جديد</option>
+          <option value="used">مستعمل</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">السعر (MRU)</label>
+        <div class="filter-range">
+          <input type="number" class="filter-input" id="filterPriceMin" placeholder="من">
+          <input type="number" class="filter-input" id="filterPriceMax" placeholder="إلى">
+        </div>
+      </div>
+      <button class="filter-btn" onclick="applyFilters()">تطبيق الفلاتر</button>
+    </aside>
+    <div class="results-area">
+      <div class="search-top-bar">
+        <div class="search-box" style="border-radius:12px;">
+          <input type="text" id="searchInput2" placeholder="ابحث هنا..." style="border-radius:12px;" onkeydown="if(event.key==='Enter')applyFilters()">
+          <button class="search-btn" style="border-radius:0 12px 12px 0;" onclick="applyFilters()">🔍</button>
+        </div>
+      </div>
+      <div class="results-header">
+        <span class="results-count" id="resultsCount">0 نتيجة</span>
+        <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+          <option value="newest">الأحدث</option>
+          <option value="cheapest">الأرخص</option>
+          <option value="featured">المميز أولاً</option>
+        </select>
+      </div>
+      <div class="listings-grid" id="searchResults">
+        <div class="empty-state"><div class="big-icon">🔍</div><p>ابحث عن ما تريد</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LISTING DETAIL PAGE ==================== -->
+<div id="page-listing" class="page">
+  <div style="padding:20px 20px 0;">
+    <button class="back-btn" onclick="history.back ? history.back() : showPage('home')">رجوع</button>
+  </div>
+  <div id="listingDetailContent" style="padding:0 20px 40px;max-width:1100px;margin:0 auto;"></div>
+</div>
+
+<!-- ==================== REGISTER PAGE ==================== -->
+<div id="page-register" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo"><div class="logo-big">مرصتك</div></div>
+      <h2 class="auth-title">إنشاء حساب جديد</h2>
+      <p class="auth-sub">انضم إلى آلاف المستخدمين في موريتانيا</p>
+      <div id="registerStep1">
+        <div class="form-group">
+          <label class="form-label">الاسم الكامل</label>
+          <input type="text" class="form-input" id="regName" placeholder="أدخل اسمك الكامل">
+        </div>
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني</label>
+          <input type="email" class="form-input" id="regEmail" placeholder="example@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">كلمة المرور</label>
+          <input type="password" class="form-input" id="regPassword" placeholder="8 أحرف على الأقل">
+        </div>
+        <div class="form-group">
+          <label class="form-label">رقم الهاتف</label>
+          <input type="tel" class="form-input" id="regPhone" placeholder="222XXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">نوع الحساب</label>
+          <div class="account-type-grid">
+            <div class="type-btn active" id="typeIndividual" onclick="selectType('individual')">
+              <span class="type-icon">👤</span>
+              <span>فرد</span>
+            </div>
+            <div class="type-btn" id="typeTrader" onclick="selectType('trader')">
+              <span class="type-icon">🏪</span>
+              <span>تاجر</span>
+            </div>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="doRegister()">إنشاء الحساب 🚀</button>
+      </div>
+      <div class="auth-switch">لديك حساب؟ <span class="auth-link" onclick="showPage('login')">تسجيل الدخول</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div id="page-login" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo"><div class="logo-big">مرصتك</div></div>
+      <div id="welcomeBackMsg" class="welcome-back-msg hidden">👋 مرحباً بعودتك! نفتقدك دائماً</div>
+      <h2 class="auth-title">تسجيل الدخول</h2>
+      <p class="auth-sub">مرحباً بك مجدداً في سوقك الموريتاني</p>
+      <div class="form-group">
+        <label class="form-label">البريد الإلكتروني</label>
+        <input type="email" class="form-input" id="loginEmail" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">كلمة المرور</label>
+        <input type="password" class="form-input" id="loginPassword" placeholder="كلمة المرور">
+      </div>
+      <div style="text-align:left; margin-bottom:20px;">
+        <span class="auth-link" style="font-size:0.8rem;" onclick="showForgotPassword()">نسيت كلمة المرور؟</span>
+      </div>
+      <button class="submit-btn" onclick="doLogin()">تسجيل الدخول</button>
+      <div class="auth-switch">ليس لديك حساب؟ <span class="auth-link" onclick="showPage('register')">إنشاء حساب</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== POST PAGE ==================== -->
+<div id="page-post" class="page">
+  <div style="max-width:750px;margin:0 auto;padding:80px 20px 40px;">
+  <button class="back-btn" onclick="showPage('home')">رجوع للرئيسية</button>
+  <div class="post-card">
+    <h2 class="post-title">📝 نشر إعلان جديد</h2>
+    <p class="post-sub">أضف إعلانك وابدأ البيع الآن</p>
+    <div class="form-group">
+      <label class="form-label">الفئة *</label>
+      <div class="cat-select-grid">
+        <div class="cat-select-item active" onclick="selectPostCat(this,'cars')"><span class="cs-icon">🚗</span><span class="cs-name">سيارات</span></div>
+        <div class="cat-select-item" onclick="selectPostCat(this,'realestate')"><span class="cs-icon">🏠</span><span class="cs-name">عقارات</span></div>
+        <div class="cat-select-item" onclick="selectPostCat(this,'electronics')"><span class="cs-icon">📱</span><span class="cs-name">إلكترونيات</span></div>
+        <div class="cat-select-item" onclick="selectPostCat(this,'furniture')"><span class="cs-icon">🛋️</span><span class="cs-name">أثاث</span></div>
+        <div class="cat-select-item" onclick="selectPostCat(this,'jobs')"><span class="cs-icon">💼</span><span class="cs-name">وظائف</span></div>
+        <div class="cat-select-item" onclick="selectPostCat(this,'other')"><span class="cs-icon">📦</span><span class="cs-name">أخرى</span></div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">عنوان الإعلان *</label>
+      <input type="text" class="form-input" id="postTitle" placeholder="مثال: سيارة تويوتا 2020 بحالة ممتازة">
+    </div>
+    <div class="form-group">
+      <label class="form-label">الوصف التفصيلي *</label>
+      <textarea class="form-input" id="postDesc" rows="4" placeholder="اكتب تفاصيل كاملة عن ما تبيعه..." style="resize:vertical;"></textarea>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+      <div class="form-group">
+        <label class="form-label">السعر (MRU)</label>
+        <input type="number" class="form-input" id="postPrice" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">المدينة *</label>
+        <select class="form-input" id="postCity">
+          <option>نواكشوط</option><option>نواذيبو</option><option>روصو</option>
+          <option>كيفة</option><option>سيلبابي</option><option>أطار</option>
+          <option>كيهيدي</option><option>تيجيكجة</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+      <div class="form-group">
+        <label class="form-label">الحالة</label>
+        <select class="form-input" id="postCondition">
+          <option value="new">جديد</option>
+          <option value="used">مستعمل</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">رقم الواتساب</label>
+        <input type="tel" class="form-input" id="postWhatsapp" placeholder="222XXXXXXXX">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">صور الإعلان (حتى 5 للمجاني)</label>
+      <div class="image-upload-area" onclick="document.getElementById('postImages').click()">
+        <div style="font-size:2rem;">📸</div>
+        <p style="color:var(--gray-mid);font-size:0.9rem;margin-top:8px;">اضغط لرفع الصور</p>
+        <small style="color:var(--gray-mid);font-size:0.75rem;">JPG, PNG — حتى 5 ميجا للصورة</small>
+      </div>
+      <input type="file" id="postImages" multiple accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+      <div class="uploaded-images" id="uploadedImagesPreview"></div>
+    </div>
+    <div class="featured-offer">
+      <div class="featured-offer-icon">⭐</div>
+      <div class="featured-offer-text">
+        <div class="ft">ميّز إعلانك!</div>
+        <div class="fs">100 MRU فقط — مشاهدات أكثر لمدة 24 ساعة</div>
+      </div>
+      <button class="featured-offer-btn" onclick="goToFeatured()">تمييز الإعلان</button>
+    </div>
+    <div id="postBannerInfo" style="background:rgba(26,138,96,0.1);border:1px solid rgba(26,138,96,0.3);border-radius:10px;padding:12px;margin-top:15px;font-size:0.82rem;color:var(--gray-mid);">
+      📢 <strong style="color:var(--green-light);">البانر الإعلاني:</strong> يمكن لأصحاب باقة التاجر نشر <strong>صورتين يومياً</strong> في البانر الرئيسي — وأصحاب بريميوم <strong>غير محدود</strong>
+    </div>
+    <button class="submit-btn" style="margin-top:20px;" onclick="doPost()">🚀 نشر الإعلان الآن</button>
+  </div>
+  </div>
+</div>
+
+<!-- ==================== PRICING PAGE ==================== -->
+<div id="page-pricing" class="page">
+  <div class="pricing-hero">
+    <h1>💎 الباقات والأسعار</h1>
+    <p>اختر الباقة المناسبة لاحتياجاتك</p>
+  </div>
+  <div class="pricing-grid">
+    <!-- Free -->
+    <div class="pricing-card" style="animation-delay:0.1s">
+      <div class="plan-name">مجاني</div>
+      <div class="plan-price">0 <span class="currency">MRU/شهر</span></div>
+      <ul class="plan-features">
+        <li><span class="fi">✅</span> حتى 3 إعلانات نشطة</li>
+        <li><span class="fi">❌</span> إعلان مميز</li>
+        <li><span class="fi">❌</span> توثيق الحساب</li>
+        <li><span class="fi">❌</span> صفحة متجر خاصة</li>
+        <li><span class="fi">❌</span> ظهور في الرئيسية</li>
+        <li><span class="fi">❌</span> مساعد الذكاء الاصطناعي</li>
+      </ul>
+      <button class="plan-btn plan-btn-outline" onclick="showPage('register')">ابدأ مجاناً</button>
+    </div>
+    <!-- Trader -->
+    <div class="pricing-card popular" style="animation-delay:0.2s">
+      <div class="plan-badge popular-badge">الأكثر طلباً</div>
+      <div class="plan-name">تاجر</div>
+      <div class="plan-price">800 <span class="currency">MRU/شهر</span></div>
+      <ul class="plan-features">
+        <li><span class="fi">✅</span> إعلانات غير محدودة</li>
+        <li><span class="fi">✅</span> 3 إعلانات مميزة/شهر</li>
+        <li><span class="fi">✅</span> توثيق الحساب ✓</li>
+        <li><span class="fi">✅</span> صفحة متجر خاصة</li>
+        <li><span class="fi">✅</span> صور غير محدودة لكل إعلان</li>
+        <li><span class="fi">✅</span> بانر إعلاني: <strong>صورتان/يوم</strong></li>
+        <li><span class="fi">❌</span> ظهور في الرئيسية</li>
+      </ul>
+      <button class="plan-btn plan-btn-green" onclick="goCheckout('trader')">اشترك الآن</button>
+    </div>
+    <!-- Premium -->
+    <div class="pricing-card premium" style="animation-delay:0.3s">
+      <div class="plan-badge premium-badge-tag">⭐ بريميوم</div>
+      <div class="plan-name gold-text">بريميوم</div>
+      <div class="plan-price" style="background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+        2000 <span class="currency" style="-webkit-text-fill-color:var(--gray-mid);">MRU/شهر</span>
+      </div>
+      <ul class="plan-features">
+        <li><span class="fi">✅</span> إعلانات غير محدودة</li>
+        <li><span class="fi">✅</span> إعلانات مميزة غير محدودة</li>
+        <li><span class="fi">✅</span> توثيق الحساب ✓ ذهبي</li>
+        <li><span class="fi">✅</span> صفحة متجر فاخرة ذهبية</li>
+        <li><span class="fi">✅</span> ظهور أولاً في الرئيسية</li>
+        <li><span class="fi">✅</span> بانر إعلاني غير محدود يومياً</li>
+        <li><span class="fi">✅</span> شارة ذهبية "بريميوم" على كل إعلان</li>
+        <li><span class="fi">✅</span> إحصائيات تفصيلية متقدمة</li>
+        <li><span class="fi">✅</span> أولوية في دعم الإدارة</li>
+        <li><span class="fi">✅</span> صور غير محدودة لكل إعلان</li>
+        <li><span class="fi">✅</span> رابط متجر مخصص قابل للمشاركة</li>
+      </ul>
+      <button class="plan-btn plan-btn-gold" onclick="goCheckout('premium')">اشترك الآن</button>
+    </div>
+  </div>
+  <div style="text-align:center;padding:20px;background:var(--dark-card);border:1px solid var(--gold);border-radius:16px;max-width:500px;margin:0 auto 40px;">
+    <div style="font-size:1.5rem;margin-bottom:8px;">⭐ إعلان مميز مفرد</div>
+    <div style="font-size:1.2rem;font-weight:700;color:var(--gold);">100 MRU — 24 ساعة فقط</div>
+    <div style="font-size:0.85rem;color:var(--gray-mid);margin:8px 0;">للأفراد الذين يريدون تمييز إعلان واحد فقط</div>
+    <button class="plan-btn plan-btn-gold" style="width:200px;" onclick="window.open('https://wa.me/22248877092?text=أريد تمييز إعلاني','_blank')">تواصل مع الإدارة</button>
+  </div>
+</div>
+
+<!-- ==================== CHECKOUT PAGE ==================== -->
+<div id="page-checkout" class="page">
+  <div style="max-width:560px;margin:0 auto;padding:80px 16px 40px;">
+  <button class="back-btn" onclick="showPage('pricing')">رجوع للباقات</button>
+  <div class="checkout-card">
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-size:2rem;">💎</div>
+      <h2 style="font-size:1.2rem;font-weight:900;margin-top:8px;">تأكيد الاشتراك</h2>
+    </div>
+
+    <!-- Selected plan summary -->
+    <div id="checkoutPlan" style="border-radius:14px;padding:18px;margin-bottom:22px;text-align:center;"></div>
+
+    <!-- What you get -->
+    <div id="checkoutFeatures" style="background:rgba(26,138,96,0.07);border:1px solid rgba(26,138,96,0.25);border-radius:12px;padding:14px;margin-bottom:20px;"></div>
+
+    <!-- Payment methods -->
+    <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:12px;">💳 طريقة الدفع</h3>
+    <div class="payment-option selected" id="payBankily" onclick="selectPayment('bankily')">
+      <div class="payment-icon">💳</div>
+      <div><div class="payment-name">بنكيلي</div><div class="payment-desc">الأسرع في موريتانيا</div></div>
+    </div>
+    <div class="payment-option" id="payMasrifi" onclick="selectPayment('masrifi')">
+      <div class="payment-icon">🏦</div>
+      <div><div class="payment-name">مصرف موريتانيا الإسلامي</div><div class="payment-desc">تحويل بنكي آمن</div></div>
+    </div>
+    <div class="payment-option" id="payMasrivi" onclick="selectPayment('masrivi')">
+      <div class="payment-icon">📲</div>
+      <div><div class="payment-name">Masrivi</div><div class="payment-desc">دفع رقمي محلي</div></div>
+    </div>
+
+    <div style="background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.3);border-radius:12px;padding:14px;margin-top:18px;text-align:center;">
+      <p style="font-size:0.85rem;color:var(--gray-light);margin-bottom:10px;">بعد تأكيد الطلب سيصلك رد من الإدارة خلال ساعات</p>
+      <a id="checkoutWaLink" href="https://wa.me/22248877092" target="_blank"
+        style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:white;padding:9px 20px;border-radius:25px;text-decoration:none;font-weight:700;font-size:0.85rem;">
+        📱 تواصل مع الإدارة مباشرة
+      </a>
+    </div>
+
+    <button class="submit-btn" style="margin-top:18px;" onclick="confirmSubscriptionRequest()">✅ تأكيد طلب الاشتراك</button>
+  </div>
+  </div>
+</div>
+
+<!-- ==================== VERIFY PAGE ==================== -->
+<div id="page-verify" class="page">
+  <div style="max-width:600px;margin:0 auto;padding:80px 16px 40px;">
+  <button class="back-btn" onclick="showPage('dashboard')">رجوع</button>
+  <div class="auth-card">
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-size:2.5rem;">✅</div>
+      <h2 style="font-size:1.3rem;font-weight:900;margin-top:8px;">توثيق الحساب</h2>
+      <p style="color:var(--gray-mid);font-size:0.82rem;margin-top:5px;">احصل على شارة الموثوقية — تزيد ثقة الزبائن بك</p>
+    </div>
+
+    <!-- ID Card -->
+    <div class="form-group">
+      <label class="form-label">🪪 صورة بطاقة الهوية الوطنية <span style="color:#f66;">*</span></label>
+      <div class="image-upload-area" id="idUploadArea" onclick="document.getElementById('idImage').click()" style="min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+        <span style="font-size:2rem;">🪪</span>
+        <span style="font-size:0.82rem;color:var(--gray-mid);">اضغط لرفع صورة الهوية</span>
+      </div>
+      <input type="file" id="idImage" accept="image/*" style="display:none" onchange="previewVerifyImg(event,'idPreview','idUploadArea')">
+      <div id="idPreview"></div>
+    </div>
+
+    <!-- Selfie -->
+    <div class="form-group">
+      <label class="form-label">🤳 صورة شخصية لك (سيلفي) <span style="color:#f66;">*</span></label>
+      <div class="image-upload-area" id="selfieUploadArea" onclick="document.getElementById('selfieImage').click()" style="min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+        <span style="font-size:2rem;">🤳</span>
+        <span style="font-size:0.82rem;color:var(--gray-mid);">اضغط لرفع صورتك</span>
+      </div>
+      <input type="file" id="selfieImage" accept="image/*" style="display:none" onchange="previewVerifyImg(event,'selfiePreview','selfieUploadArea')">
+      <div id="selfiePreview"></div>
+    </div>
+
+    <!-- Trade register -->
+    <div class="form-group">
+      <label class="form-label">📋 صورة السجل التجاري <span style="color:var(--gray-mid);font-size:0.75rem;">(اختياري)</span></label>
+      <div class="image-upload-area" id="tradeUploadArea" onclick="document.getElementById('tradeReg').click()" style="min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+        <span style="font-size:2rem;">📃</span>
+        <span style="font-size:0.82rem;color:var(--gray-mid);">اضغط للرفع</span>
+      </div>
+      <input type="file" id="tradeReg" accept="image/*" style="display:none" onchange="previewVerifyImg(event,'tradePreview','tradeUploadArea')">
+      <div id="tradePreview"></div>
+    </div>
+
+    <!-- Shop photo -->
+    <div class="form-group">
+      <label class="form-label">🏪 صورة المحل أو مكان العمل <span style="color:var(--gray-mid);font-size:0.75rem;">(اختياري)</span></label>
+      <div class="image-upload-area" id="shopUploadArea" onclick="document.getElementById('shopImage').click()" style="min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+        <span style="font-size:2rem;">🏪</span>
+        <span style="font-size:0.82rem;color:var(--gray-mid);">اضغط للرفع</span>
+      </div>
+      <input type="file" id="shopImage" accept="image/*" style="display:none" onchange="previewVerifyImg(event,'shopPreview','shopUploadArea')">
+      <div id="shopPreview"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">📍 عنوان المحل أو النشاط <span style="color:#f66;">*</span></label>
+      <input type="text" class="form-input" id="verifyAddress" placeholder="مثال: شارع المطار، نواكشوط">
+    </div>
+
+    <div style="background:rgba(26,138,96,0.08);border:1px solid rgba(26,138,96,0.3);border-radius:10px;padding:12px;margin-bottom:18px;font-size:0.8rem;color:var(--gray-mid);">
+      ⏱️ سيتم مراجعة طلبك من المشرف خلال 24-48 ساعة وستصلك رسالة بالنتيجة.
+    </div>
+    <button class="submit-btn" onclick="submitVerification()">📤 إرسال طلب التوثيق</button>
+  </div>
+  </div>
+</div>
+
+<!-- ==================== DASHBOARD PAGE ==================== -->
+<div id="page-dashboard" class="page">
+  <div class="dash-grid">
+    <aside class="dash-sidebar">
+      <div class="dash-profile">
+        <div class="dash-avatar" id="dashAvatar">👤</div>
+        <div class="dash-name" id="dashName">المستخدم</div>
+        <div class="dash-type" id="dashType">فرد</div>
+        <div class="badge-row" style="justify-content:center;margin-top:6px;" id="dashBadges"></div>
+      </div>
+      <ul class="dash-nav">
+        <li class="active" onclick="switchDashTab('overview')">📊 نظرة عامة</li>
+        <li onclick="switchDashTab('mylistings')">📋 إعلاناتي</li>
+        <li onclick="switchDashTab('messages')">💬 الرسائل</li>
+        <li onclick="switchDashTab('subscription')">💎 اشتراكي</li>
+        <li onclick="showPage('verify')">✅ توثيق الحساب</li>
+        <li onclick="doLogout()" style="color:#ff8080;">🚪 تسجيل الخروج</li>
+      </ul>
+    </aside>
+    <main class="dash-main">
+      <div class="dash-section active" id="tab-overview">
+        <h2 style="margin-bottom:20px;">📊 نظرة عامة</h2>
+        <div class="stats-cards">
+          <div class="stat-card" style="animation-delay:0.1s"><div class="sc-num" id="myActiveCount">0</div><div class="sc-label">إعلان نشط</div></div>
+          <div class="stat-card" style="animation-delay:0.2s"><div class="sc-num" id="myViewsTotal">0</div><div class="sc-label">إجمالي المشاهدات</div></div>
+          <div class="stat-card" style="animation-delay:0.3s"><div class="sc-num" id="myMessagesCount">0</div><div class="sc-label">رسالة</div></div>
+        </div>
+      </div>
+      <div class="dash-section" id="tab-mylistings">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <h2>📋 إعلاناتي</h2>
+          <button class="nav-btn nav-btn-gold" onclick="showPage('post')">+ إعلان جديد</button>
+        </div>
+        <div class="listings-grid" id="myListingsGrid">
+          <div class="empty-state"><div class="big-icon">📋</div><p>لا توجد إعلانات بعد</p><small onclick="showPage('post')" style="cursor:pointer;color:var(--green-light);">انشر أول إعلان →</small></div>
+        </div>
+      </div>
+      <div class="dash-section" id="tab-messages">
+        <h2 style="margin-bottom:20px;">💬 الرسائل</h2>
+        <div class="messages-layout" id="dashMessagesWrap"></div>
+      </div>
+      <div class="dash-section" id="tab-subscription">
+        <h2 style="margin-bottom:20px;">💎 اشتراكي</h2>
+        <div id="subscriptionInfo" style="background:var(--dark-card);border:1px solid rgba(26,138,96,0.3);border-radius:16px;padding:25px;text-align:center;">
+          <div style="font-size:3rem;margin-bottom:10px;">🆓</div>
+          <div style="font-size:1.2rem;font-weight:700;">الباقة المجانية</div>
+          <div style="color:var(--gray-mid);font-size:0.85rem;margin-top:5px;">3 إعلانات نشطة</div>
+          <button class="nav-btn nav-btn-gold" style="margin-top:15px;" onclick="showPage('pricing')">ترقية الحساب</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ==================== MESSAGES PAGE ==================== -->
+<div id="page-messages" class="page">
+  <h2 style="margin-bottom:20px;">💬 الرسائل</h2>
+  <div class="messages-layout">
+    <div class="messages-list">
+      <div class="messages-list-header">المحادثات</div>
+      <div id="conversationsList">
+        <div style="padding:20px;text-align:center;color:var(--gray-mid);font-size:0.85rem;">لا توجد محادثات بعد</div>
+      </div>
+    </div>
+    <div class="chat-window" id="mainChatWindow">
+      <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--gray-mid);">
+        <div style="text-align:center;"><div style="font-size:3rem;margin-bottom:10px;">💬</div><p>اختر محادثة للبدء</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== STORE PAGE ==================== -->
+<div id="page-store" class="page">
+  <div class="store-page-wrap">
+    <button class="back-btn" onclick="history.go(-1)">رجوع</button>
+    <div id="storeContent">
+      <div style="text-align:center;padding:60px;color:var(--gray-mid);">🔄 جاري تحميل المتجر...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PAGE ==================== -->
+<div id="page-admin" class="page">
+  <div class="admin-header">
+    <div class="admin-welcome">
+      <h1>🎉 أهلاً يا غاصم!</h1>
+      <p>أنت القائد — تحكم في كل شيء من هنا بكل قوة وحرية</p>
+    </div>
+    <div class="admin-badge">🛡️ مشرف المنصة</div>
+  </div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="switchAdminTab('stats',this)">📊 الإحصائيات</button>
+    <button class="admin-tab" onclick="switchAdminTab('banners',this)">🎯 البانر</button>
+    <button class="admin-tab" onclick="switchAdminTab('listings',this)">📋 الإعلانات</button>
+    <button class="admin-tab" onclick="switchAdminTab('users',this)">👥 المستخدمين</button>
+    <button class="admin-tab" onclick="switchAdminTab('verify',this)">✅ التوثيق</button>
+    <button class="admin-tab" onclick="switchAdminTab('subscriptions',this)">💎 الاشتراكات</button>
+    <button class="admin-tab" onclick="switchAdminTab('reports',this)">🚨 البلاغات</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="admin-panel active" id="admin-stats">
+    <div style="background:linear-gradient(135deg,rgba(255,150,0,0.15),rgba(255,100,0,0.05));border:2px solid orange;border-radius:16px;padding:20px;margin-bottom:25px;">
+      <div style="font-size:1.1rem;font-weight:700;color:orange;margin-bottom:12px;">⚠️ إعداد مطلوب — Firebase Security Rules</div>
+      <p style="font-size:0.85rem;color:var(--gray-light);margin-bottom:12px;">إذا كانت الإعلانات أو البانرات لا تُنشر، المشكلة في Rules. اتبع الخطوات التالية:</p>
+      <div style="background:rgba(0,0,0,0.4);border-radius:10px;padding:14px;font-family:monospace;font-size:0.78rem;color:#7fff7f;white-space:pre-wrap;margin-bottom:10px;">1. افتح: console.firebase.google.com
+2. اختر مشروع: marstak-11e13
+3. Firestore Database → Rules
+4. الصق هذا الكود وانقر Publish:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}</div>
+      <div style="background:rgba(0,0,0,0.4);border-radius:10px;padding:14px;font-family:monospace;font-size:0.78rem;color:#7fff7f;white-space:pre-wrap;">5. Storage → Rules → الصق:
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}</div>
+      <div style="font-size:0.8rem;color:var(--gray-mid);margin-top:10px;">✅ بعد هذا الإعداد ستعمل الإعلانات والبانرات بشكل كامل</div>
+    </div>
+    <div class="admin-stats">
+      <div class="admin-stat-card"><div class="as-num" id="adminStatListings">0</div><div class="as-label">إجمالي الإعلانات</div></div>
+      <div class="admin-stat-card"><div class="as-num" id="adminStatUsers">0</div><div class="as-label">المستخدمين</div></div>
+      <div class="admin-stat-card"><div class="as-num" id="adminStatVisits">0</div><div class="as-label">الزيارات</div></div>
+      <div class="admin-stat-card"><div class="as-num" id="adminStatReports">0</div><div class="as-label">بلاغات معلقة</div></div>
+    </div>
+  </div>
+
+  <!-- Banners Management -->
+  <div class="admin-panel" id="admin-banners">
+    <div class="banner-add-form">
+      <h3>➕ إضافة إعلان بانر جديد</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px;">
+        <div class="form-group">
+          <label class="form-label">عنوان الإعلان</label>
+          <input type="text" class="form-input" id="bannerTitle" placeholder="عنوان الإعلان">
+        </div>
+        <div class="form-group">
+          <label class="form-label">رقم التواصل (واتساب)</label>
+          <input type="tel" class="form-input" id="bannerPhone" placeholder="222XXXXXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الوصف</label>
+        <input type="text" class="form-input" id="bannerDesc" placeholder="وصف مختصر للإعلان">
+      </div>
+      <div class="form-group">
+        <label class="form-label">صورة الإعلان</label>
+        <div class="image-upload-area" onclick="document.getElementById('bannerImageInput').click()" style="height:80px;">
+          <div style="font-size:1.5rem;">🖼️</div>
+          <p style="font-size:0.8rem;color:var(--gray-mid);">اضغط لرفع صورة البانر</p>
+        </div>
+        <input type="file" id="bannerImageInput" accept="image/*" style="display:none" onchange="previewBannerImage(event)">
+        <div id="bannerImagePreview" style="margin-top:10px;"></div>
+      </div>
+      <button class="submit-btn" style="max-width:200px;" onclick="addBanner()">إضافة البانر</button>
+    </div>
+    <h3 style="margin-bottom:15px;font-size:1rem;color:var(--green-light);">البانرات الحالية (<span id="bannerCount">0</span>)</h3>
+    <div class="banner-preview-list" id="adminBannerList">
+      <div style="color:var(--gray-mid);padding:20px;text-align:center;">لا توجد بانرات بعد</div>
+    </div>
+  </div>
+
+  <!-- Listings -->
+  <div class="admin-panel" id="admin-listings">
+    <h3 style="margin-bottom:20px;">📋 جميع الإعلانات</h3>
+    <div style="overflow-x:auto;">
+      <table class="admin-table" id="adminListingsTable">
+        <thead><tr><th>العنوان</th><th>الفئة</th><th>المدينة</th><th>الناشر</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+        <tbody id="adminListingsBody"><tr><td colspan="6" style="text-align:center;color:var(--gray-mid);">لا توجد إعلانات</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Users -->
+  <div class="admin-panel" id="admin-users">
+    <h3 style="margin-bottom:20px;">👥 المستخدمين المسجلين</h3>
+    <div style="overflow-x:auto;">
+      <table class="admin-table">
+        <thead><tr><th>الاسم</th><th>البريد</th><th>النوع</th><th>التوثيق</th><th>الإجراءات</th></tr></thead>
+        <tbody id="adminUsersBody"><tr><td colspan="5" style="text-align:center;color:var(--gray-mid);">لا يوجد مستخدمون</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Verify Requests -->
+  <div class="admin-panel" id="admin-verify">
+    <h3 style="margin-bottom:20px;">✅ طلبات التوثيق</h3>
+    <div id="verifyRequestsList">
+      <div style="color:var(--gray-mid);text-align:center;padding:30px;">لا توجد طلبات توثيق معلقة</div>
+    </div>
+  </div>
+
+  <!-- Reports -->
+  <div class="admin-panel" id="admin-reports">
+    <h3 style="margin-bottom:20px;">🚨 البلاغات المعلقة</h3>
+    <div id="reportsList">
+      <div style="color:var(--gray-mid);text-align:center;padding:30px;">لا توجد بلاغات</div>
+    </div>
+  </div>
+
+  <!-- Subscriptions -->
+  <div class="admin-panel" id="admin-subscriptions">
+    <h3 style="margin-bottom:20px;">💎 طلبات الاشتراك</h3>
+    <div id="subscriptionRequestsList">
+      <div style="color:var(--gray-mid);text-align:center;padding:30px;">لا توجد طلبات اشتراك</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MOBILE BOTTOM NAV ==================== -->
+<div id="mobile-bottom-nav">
+  <button class="mob-nav-item active" id="mnav-home" onclick="mobNav('home')">
+    <span class="mob-nav-icon">🏠</span>
+    <span>الرئيسية</span>
+  </button>
+  <button class="mob-nav-item" id="mnav-search" onclick="mobNav('search')">
+    <span class="mob-nav-icon">🔍</span>
+    <span>بحث</span>
+  </button>
+  <button class="mob-nav-item" id="mnav-post" onclick="requireLogin('post')" style="color:var(--green-light);">
+    <span class="mob-nav-icon" style="background:linear-gradient(135deg,var(--green-bright),var(--green-light));border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:2px;">+</span>
+    <span>أضف</span>
+  </button>
+  <button class="mob-nav-item" id="mnav-dashboard" onclick="mobNav('dashboard')">
+    <span class="mob-nav-icon">👤</span>
+    <span>حسابي</span>
+  </button>
+  <button class="mob-nav-item" id="mnav-settings" onclick="openSettings()">
+    <span class="mob-nav-icon">⚙️</span>
+    <span>إعدادات</span>
+  </button>
+</div>
+
+<!-- ==================== SETTINGS PANEL ==================== -->
+<div id="settings-panel">
+  <div class="settings-card">
+    <button class="settings-close" onclick="closeSettings()">✕</button>
+    <h2>⚙️ الإعدادات</h2>
+    <div id="settingsUserInfo" style="background:rgba(26,138,96,0.1);border:1px solid rgba(26,138,96,0.3);border-radius:10px;padding:12px;margin-bottom:15px;display:none;">
+      <div id="settingsName" style="font-weight:700;"></div>
+      <div id="settingsEmail" style="font-size:0.8rem;color:var(--gray-mid);"></div>
+      <div id="settingsPlan" style="margin-top:5px;"></div>
+    </div>
+    <div class="settings-item" onclick="closeSettings();showPage('dashboard')" id="si-dashboard" style="display:none;">
+      <div class="settings-item-label"><span class="settings-item-icon">📊</span> لوحة التحكم</div>
+      <span class="settings-item-arrow">←</span>
+    </div>
+    <div class="settings-item" onclick="closeSettings();showPage('pricing')">
+      <div class="settings-item-label"><span class="settings-item-icon">💎</span> الباقات والأسعار</div>
+      <span class="settings-item-arrow">←</span>
+    </div>
+    <div class="settings-item" onclick="closeSettings();showPage('verify')" id="si-verify" style="display:none;">
+      <div class="settings-item-label"><span class="settings-item-icon">✅</span> توثيق الحساب</div>
+      <span class="settings-item-arrow">←</span>
+    </div>
+    <div class="settings-item" onclick="closeSettings();requireLogin('post')">
+      <div class="settings-item-label"><span class="settings-item-icon">📝</span> نشر إعلان</div>
+      <span class="settings-item-arrow">←</span>
+    </div>
+    <div class="settings-item" onclick="closeSettings();showPage('home')">
+      <div class="settings-item-label"><span class="settings-item-icon">🏠</span> الصفحة الرئيسية</div>
+      <span class="settings-item-arrow">←</span>
+    </div>
+    <div class="settings-item" onclick="closeSettings();window.open('https://wa.me/22248877092','_blank')">
+      <div class="settings-item-label"><span class="settings-item-icon">📱</span> تواصل مع الإدارة</div>
+      <span class="settings-item-arrow">←</span>
+    </div>
+    <div id="si-admin-link" style="display:none;">
+      <div class="settings-item" onclick="closeSettings();showPage('admin')">
+        <div class="settings-item-label"><span class="settings-item-icon">🛡️</span> لوحة الإدارة</div>
+        <span class="settings-item-arrow">←</span>
+      </div>
+    </div>
+    <button class="settings-logout-btn" id="settingsLogoutBtn" onclick="closeSettings();doLogout()" style="display:none;">🚪 تسجيل الخروج</button>
+    <div id="settingsLoginBtns" style="display:flex;gap:10px;margin-top:15px;">
+      <button class="nav-btn nav-btn-solid" style="flex:1;" onclick="closeSettings();showPage('login')">تسجيل الدخول</button>
+      <button class="nav-btn nav-btn-gold" style="flex:1;" onclick="closeSettings();showPage('register')">إنشاء حساب</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL ==================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div id="toast"></div>
+
+<!-- ==================== FIREBASE + APP SCRIPTS ==================== -->
+<script type="module">
+// Firebase SDK
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, getDoc, doc,
+  updateDoc, deleteDoc, query, where, orderBy, onSnapshot,
+  serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-storage.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-analytics.js";
+
+// Firebase Config
+const firebaseConfig = {
+  apiKey: "AIzaSyAugQmS68KSgBSrzFIqERWsyGq4RmsF8Cc",
+  authDomain: "marstak-11e13.firebaseapp.com",
+  projectId: "marstak-11e13",
+  storageBucket: "marstak-11e13.firebasestorage.app",
+  messagingSenderId: "894503603418",
+  appId: "1:894503603418:web:dcdb035bf38e0bfb7e29e3",
+  measurementId: "G-1R0VFGSLLD"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+const analytics = getAnalytics(app);
+
+// ==================== GLOBALS ====================
+const ADMIN_EMAIL = 'alqasmhapip468@gmail.com';
+const ADMIN_PASSWORD = 'salk admin ghasom61';
+// App constants
+
+let currentUser = null;
+let currentUserData = null;
+let selectedAccountType = 'individual';
+let selectedPostCat = 'cars';
+let uploadedImagesData = [];
+let bannerImages = [];
+let bannerCurrentIndex = 0;
+let bannerInterval = null;
+let bannerImageData = null;
+
+// Expose functions globally
+window.showPage = showPage;
+window.doSearch = doSearch;
+window.doLogin = doLogin;
+window.doRegister = doRegister;
+window.doLogout = doLogout;
+window.doPost = doPost;
+window.selectCategory = selectCategory;
+window.selectType = selectType;
+window.selectPostCat = selectPostCat;
+window.handleImageUpload = handleImageUpload;
+window.applyFilters = applyFilters;
+window.goCheckout = goCheckout;
+window.goToFeatured = goToFeatured;
+window.submitVerification = submitVerification;
+window.switchDashTab = switchDashTab;
+window.switchAdminTab = switchAdminTab;
+window.addBanner = addBanner;
+window.deleteBanner = deleteBanner;
+window.previewBannerImage = previewBannerImage;
+window.openListing = openListing;
+window.closeModal = closeModal;
+window.closeLightbox = closeLightbox;
+window.openLightbox = openLightbox;
+window.showForgotPassword = showForgotPassword;
+window.requireLogin = requireLogin;
+window.deleteListing = deleteListing;
+window.featureListing = featureListing;
+window.approveVerification = approveVerification;
+window.rejectVerification = rejectVerification;
+window.deleteUserAdmin = deleteUserAdmin;
+window.deleteReport = deleteReport;
+window.showToast = showToast;
+window.setLang = setLang;
+window.selectPayment = selectPayment;
+window.openChat = openChat;
+window.sendMessage = sendMessage;
+window.startMessage = startMessage;
+window.openSettings = openSettings;
+window.closeSettings = closeSettings;
+window.confirmSubscriptionRequest = confirmSubscriptionRequest;
+window.previewVerifyImg = previewVerifyImg;
+window.approveSubscription = approveSubscription;
+window.rejectSubscription = rejectSubscription;
+window.loadSubscriptionRequests = loadSubscriptionRequests;
+window.checkUserNotifications = checkUserNotifications;
+window.openStore = openStore;
+window.filterStoreListings = filterStoreListings;
+window.copyStoreLink = copyStoreLink;
+window.showEditListing = showEditListing;
+window.saveEditListing = saveEditListing;
+window.startUserDataListener = startUserDataListener;
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pageEl = document.getElementById('page-' + page);
+  if (pageEl) {
+    pageEl.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.mob-nav-item').forEach(b => b.classList.remove('active'));
+  const mnavMap = { home:'mnav-home', search:'mnav-search', post:'mnav-post', dashboard:'mnav-dashboard' };
+  if (mnavMap[page]) document.getElementById(mnavMap[page])?.classList.add('active');
+
+  if (page === 'dashboard') loadDashboard();
+  if (page === 'search') applyFilters();
+  if (page === 'admin') loadAdminPanel();
+  if (page === 'home') loadHomePage();
+
+  // Show already-verified notice
+  if (page === 'verify' && currentUser) {
+    setTimeout(() => {
+      if (currentUserData?.verified) {
+        const card = document.querySelector('#page-verify .auth-card');
+        if (card && !document.getElementById('alreadyVerifiedNotice')) {
+          const notice = document.createElement('div');
+          notice.id = 'alreadyVerifiedNotice';
+          notice.style.cssText = 'background:linear-gradient(135deg,rgba(26,138,96,0.2),rgba(26,138,96,0.05));border:2px solid var(--green-light);border-radius:14px;padding:18px;text-align:center;margin-bottom:20px;';
+          notice.innerHTML = `<div style="font-size:2rem;margin-bottom:8px;">✅</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--green-light);">حسابك موثّق بالفعل!</div>
+            <div style="font-size:0.82rem;color:var(--gray-mid);margin-top:5px;">حصلت على علامة التوثيق ✓ وتظهر على جميع إعلاناتك</div>`;
+          card.prepend(notice);
+          // Hide form if verified
+          card.querySelectorAll('.form-group, .submit-btn').forEach(el => el.style.opacity = '0.4');
+        }
+      }
+    }, 200);
+  }
+
+  // Show subscription status
+  if (page === 'pricing' && currentUser) {
+    setTimeout(() => {
+      const plan = currentUserData?.plan || 'free';
+      if (plan !== 'free') {
+        const pricingHero = document.querySelector('.pricing-hero');
+        if (pricingHero && !document.getElementById('currentPlanNotice')) {
+          const planNames = { trader:'التاجر', premium:'البريميوم ⭐' };
+          const notice = document.createElement('div');
+          notice.id = 'currentPlanNotice';
+          notice.style.cssText = `background:linear-gradient(135deg,${plan==='premium'?'rgba(197,162,39,0.2),rgba(197,162,39,0.05)':'rgba(26,138,96,0.2),rgba(26,138,96,0.05)'});border:2px solid ${plan==='premium'?'var(--gold)':'var(--green-light)'};border-radius:14px;padding:14px 20px;text-align:center;margin:0 auto 20px;max-width:500px;`;
+          notice.innerHTML = `<div style="font-size:1rem;font-weight:700;color:${plan==='premium'?'var(--gold)':'var(--green-light)'};">أنت مشترك حالياً في باقة ${planNames[plan]||plan} ✅</div>
+            <div style="font-size:0.8rem;color:var(--gray-mid);margin-top:4px;">الاشتراك يتجدد شهرياً — تواصل مع الإدارة لأي استفسار</div>`;
+          pricingHero.after(notice);
+        }
+      }
+    }, 200);
+  }
+}
+
+function mobNav(page) {
+  if (page === 'dashboard' && !currentUser) { showPage('login'); return; }
+  showPage(page);
+}
+window.mobNav = mobNav;
+
+function requireLogin(page) {
+  if (!currentUser) {
+    showToast('يجب تسجيل الدخول أولاً', 'error');
+    showPage('login');
+  } else {
+    showPage(page);
+  }
+}
+
+// ==================== AUTH ====================
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    currentUser = user;
+    try {
+      const q = query(collection(db, 'users'), where('uid', '==', user.uid));
+      const snap = await getDocs(q);
+      if (!snap.empty) {
+        currentUserData = { ...snap.docs[0].data(), _docId: snap.docs[0].id };
+      } else if (user.email === ADMIN_EMAIL) {
+        currentUserData = { name: 'غاصم', plan: 'premium', verified: true, type: 'admin' };
+      }
+    } catch(e) { console.warn('User data fetch:', e); }
+    updateNavbar();
+    // Start real-time listener for plan/verified changes
+    startUserDataListener(user.uid);
+    try { await addDoc(collection(db, 'visits'), { timestamp: serverTimestamp(), uid: user.uid }); } catch(e) {}
+  } else {
+    currentUser = null;
+    currentUserData = null;
+    if (userDataListener) { userDataListener(); userDataListener = null; }
+    updateNavbar();
+  }
+});
+
+function updateNavbar() {
+  const actions = document.getElementById('nav-actions');
+  if (currentUser) {
+    const name = currentUserData?.name || currentUser.email.split('@')[0];
+    const isPremium = currentUserData?.plan === 'premium';
+    const isAdmin = currentUser.email === ADMIN_EMAIL;
+    actions.innerHTML = `
+      <div class="nav-user" onclick="${isAdmin ? "showPage('admin')" : "showPage('dashboard')"}">
+        <div class="nav-avatar">${name[0].toUpperCase()}</div>
+        <span style="font-size:0.85rem;">${name}</span>
+        ${isPremium ? '<span class="premium-badge-nav">PREMIUM</span>' : ''}
+        ${isAdmin ? '<span class="premium-badge-nav" style="background:linear-gradient(135deg,var(--green-bright),var(--green-light));">ADMIN</span>' : ''}
+      </div>
+      <button class="nav-btn nav-btn-gold" onclick="requireLogin('post')">+ أضف إعلانك</button>
+    `;
+  } else {
+    actions.innerHTML = `
+      <button class="nav-btn nav-btn-outline" onclick="showPage('login')" id="btn-login">تسجيل الدخول</button>
+      <button class="nav-btn nav-btn-solid" onclick="showPage('register')" id="btn-register">إنشاء حساب</button>
+      <button class="nav-btn nav-btn-gold" onclick="requireLogin('post')">+ أضف إعلانك</button>
+    `;
+  }
+}
+
+async function doRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const phone = document.getElementById('regPhone').value.trim();
+  if (!name || !email || !password) return showToast('يرجى ملء جميع الحقول المطلوبة', 'error');
+  if (password.length < 6) return showToast('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+
+  const btn = document.querySelector('#page-register .submit-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري إنشاء الحساب...'; }
+
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+
+    const userData = {
+      uid: cred.user.uid, name, email, phone,
+      type: selectedAccountType, plan: 'free',
+      verified: false, createdAt: serverTimestamp()
+    };
+    await addDoc(collection(db, 'users'), userData);
+
+    // Set immediately
+    currentUser = cred.user;
+    currentUserData = { ...userData };
+    updateNavbar();
+    startUserDataListener(cred.user.uid);
+
+    showToast('🎉 تم إنشاء حسابك بنجاح! مرحباً بك في مرصتك', 'success');
+    showPage('home');
+  } catch(e) {
+    console.error('Register error:', e.code, e.message);
+    let msg = 'حدث خطأ أثناء إنشاء الحساب';
+    if (e.code === 'auth/email-already-in-use') msg = '❌ هذا البريد الإلكتروني مستخدم بالفعل';
+    else if (e.code === 'auth/weak-password') msg = '❌ كلمة المرور ضعيفة جداً، استخدم 6 أحرف على الأقل';
+    else if (e.code === 'auth/invalid-email') msg = '❌ صيغة البريد الإلكتروني غير صحيحة';
+    else if (e.code === 'auth/network-request-failed') msg = '❌ لا يوجد اتصال بالإنترنت';
+    showToast(msg, 'error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'إنشاء الحساب 🚀'; }
+  }
+}
+
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  if (!email || !password) return showToast('يرجى إدخال البريد وكلمة المرور', 'error');
+
+  // Disable button to prevent double-click
+  const btn = document.querySelector('#page-login .submit-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري تسجيل الدخول...'; }
+
+  // Admin check
+  if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+    } catch(e) {
+      try { await createUserWithEmailAndPassword(auth, email, password); } catch(e2) {}
+    }
+    if (btn) { btn.disabled = false; btn.textContent = 'تسجيل الدخول'; }
+    showToast('🎉 أهلاً يا غاصم! مرحباً بك في لوحة الإدارة', 'success');
+    showPage('admin');
+    return;
+  }
+
+  try {
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+
+    // Manually load user data right now (don't wait for onAuthStateChanged)
+    try {
+      const q = query(collection(db, 'users'), where('uid', '==', credential.user.uid));
+      const snap = await getDocs(q);
+      if (!snap.empty) {
+        currentUserData = { ...snap.docs[0].data(), _docId: snap.docs[0].id };
+      }
+    } catch(e) { /* non-fatal */ }
+
+    currentUser = credential.user;
+    updateNavbar();
+    startUserDataListener(credential.user.uid);
+
+    // Welcome back message
+    const wbMsg = document.getElementById('welcomeBackMsg');
+    if (wbMsg) {
+      wbMsg.classList.remove('hidden');
+      setTimeout(() => wbMsg.classList.add('hidden'), 4000);
+    }
+
+    showToast('👋 مرحباً بعودتك! وفتقناك', 'success');
+
+    // Check notifications after login
+    setTimeout(() => checkUserNotifications(), 800);
+
+    showPage('home');
+
+  } catch(e) {
+    console.error('Login error:', e.code, e.message);
+    let msg = 'حدث خطأ. حاول مجدداً.';
+    if (e.code === 'auth/invalid-credential' ||
+        e.code === 'auth/wrong-password' ||
+        e.code === 'auth/user-not-found') {
+      msg = '❌ البريد الإلكتروني أو كلمة المرور غير صحيحة';
+    } else if (e.code === 'auth/too-many-requests') {
+      msg = '⚠️ محاولات كثيرة. انتظر قليلاً ثم حاول مجدداً';
+    } else if (e.code === 'auth/network-request-failed') {
+      msg = '❌ لا يوجد اتصال بالإنترنت';
+    } else if (e.code === 'auth/invalid-email') {
+      msg = '❌ صيغة البريد الإلكتروني غير صحيحة';
+    }
+    showToast(msg, 'error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'تسجيل الدخول'; }
+  }
+}
+
+async function doLogout() {
+  await signOut(auth);
+  showToast('تم تسجيل الخروج بنجاح', 'success');
+  showPage('home');
+}
+
+async function showForgotPassword() {
+  const email = document.getElementById('loginEmail').value.trim();
+  if (!email) return showToast('أدخل بريدك الإلكتروني أولاً', 'error');
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showToast('✅ تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك', 'success');
+  } catch(e) {
+    showToast('حدث خطأ. تأكد من البريد الإلكتروني', 'error');
+  }
+}
+
+function selectType(type) {
+  selectedAccountType = type;
+  document.getElementById('typeIndividual').classList.toggle('active', type === 'individual');
+  document.getElementById('typeTrader').classList.toggle('active', type === 'trader');
+}
+
+// ==================== HOME PAGE ====================
+async function loadHomePage() {
+  loadBanners();
+  loadLatestListings();
+  updateStats();
+  // Track visit
+  try { await addDoc(collection(db, 'pageVisits'), { page: 'home', timestamp: serverTimestamp() }); } catch(e) {}
+}
+
+async function updateStats() {
+  try {
+    const listSnap = await getDocs(collection(db, 'listings'));
+    document.getElementById('statListings').textContent = listSnap.size;
+    const usersSnap = await getDocs(collection(db, 'users'));
+    document.getElementById('statUsers').textContent = usersSnap.size;
+    const today = new Date(); today.setHours(0,0,0,0);
+    const visitsSnap = await getDocs(collection(db, 'pageVisits'));
+    const todayVisits = visitsSnap.docs.filter(d => d.data().timestamp?.toDate() >= today).length;
+    document.getElementById('statVisits').textContent = todayVisits;
+  } catch(e) {}
+}
+
+async function loadLatestListings() {
+  const container = document.getElementById('homeListings');
+  try {
+    const snap = await getDocs(query(collection(db, 'listings'), orderBy('createdAt', 'desc')));
+    if (snap.empty) {
+      container.innerHTML = '<div class="empty-state"><div class="big-icon">📋</div><p>لا توجد إعلانات بعد</p><small>كن أول من ينشر إعلانه!</small></div>';
+      return;
+    }
+    let items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    // Sort: premium first, then trader, then featured, then free
+    items.sort((a, b) => {
+      const score = r => (r.userPlan==='premium'?3:r.featured?2:r.userPlan==='trader'?1:0);
+      return score(b) - score(a);
+    });
+    container.innerHTML = '';
+    items.slice(0, 8).forEach((data, i) => {
+      container.innerHTML += buildListingCard(data.id, data, i * 0.08);
+    });
+  } catch(e) {
+    container.innerHTML = '<div class="empty-state"><div class="big-icon">⚠️</div><p>تعذر تحميل الإعلانات</p></div>';
+  }
+}
+
+function buildListingCard(id, data, delay = 0) {
+  const plan = data.userPlan || 'free';
+  const isPremium = plan === 'premium';
+  const isTrader = plan === 'trader';
+  const isFeatured = data.featured;
+
+  // Card class
+  let cardClass = 'listing-card';
+  if (isPremium) cardClass += ' premium-listing';
+  else if (isFeatured) cardClass += ' featured';
+
+  // Plan badge
+  let planBadge = '';
+  if (isPremium) planBadge = `<div style="position:absolute;top:8px;right:8px;z-index:3;background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));color:var(--dark);font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:12px;display:flex;align-items:center;gap:3px;">⭐ بريميوم</div>`;
+  else if (isFeatured) planBadge = `<div style="position:absolute;top:8px;right:8px;z-index:3;background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));color:var(--dark);font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:12px;">⭐ مميز</div>`;
+
+  const imgHtml = data.images && data.images[0]
+    ? `<img src="${data.images[0]}" alt="${escHtml(data.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">`
+    : `<div class="card-img-placeholder">${getCatEmoji(data.category)}</div>`;
+
+  return `
+    <div class="${cardClass}" onclick="openListing('${id}')" style="animation-delay:${delay}s;position:relative;">
+      ${planBadge}
+      <div class="card-img">${imgHtml}</div>
+      <div class="card-body">
+        <div class="card-title">${escHtml(data.title)}</div>
+        <div class="card-price" style="${isPremium?'background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;':''}">${data.price ? Number(data.price).toLocaleString() + ' MRU' : 'السعر عند التواصل'}</div>
+        <div class="card-meta">
+          <span class="card-city">📍 ${escHtml(data.city || '')}</span>
+          <span style="font-size:0.7rem;color:var(--gray-mid);">${timeAgo(data.createdAt)}</span>
+        </div>
+        ${data.sellerVerified ? '<div style="margin-top:4px;"><span class="verified-badge" style="font-size:0.65rem;">✓ موثق</span></div>' : ''}
+      </div>
+    </div>`;
+}
+
+// ==================== BANNERS ====================
+async function loadBanners() {
+  try {
+    const snap = await getDocs(query(collection(db, 'banners'), orderBy('createdAt', 'desc')));
+    bannerImages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderBanners();
+  } catch(e) {
+    renderBanners();
+  }
+}
+
+function renderBanners() {
+  const container = document.getElementById('bannerContainer');
+  const dots = document.getElementById('bannerDots');
+  const empty = document.getElementById('bannerEmpty');
+  if (!bannerImages.length) {
+    if (empty) empty.style.display = 'flex';
+    if (container) container.innerHTML = '<div class="banner-empty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:200px;color:var(--gray-mid);"><div style="font-size:3rem;opacity:0.3;">📢</div><p>لا توجد إعلانات مميزة حالياً</p></div>';
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+  container.innerHTML = '';
+  if (dots) dots.innerHTML = '';
+
+  bannerImages.forEach((b, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'banner-slide' + (i === 0 ? ' active' : '');
+    slide.style.minHeight = '320px';
+    slide.innerHTML = `
+      <div class="banner-gold-frame"></div>
+      <div class="banner-star-badge">⭐ إعلان مميز</div>
+      ${b.imageUrl ? `<img src="${b.imageUrl}" alt="${escHtml(b.title||'')}">` : '<div style="position:absolute;inset:0;background:linear-gradient(135deg,var(--green-deep),rgba(50,35,0,0.8));"></div>'}
+      <div class="banner-overlay"></div>
+      <div class="banner-content">
+        <h2>${escHtml(b.title || 'إعلان مميز')}</h2>
+        <p>${escHtml(b.description || '')}</p>
+        ${b.phone ? `<a href="https://wa.me/222${b.phone.replace(/\D/g,'')}" target="_blank" class="banner-wa-btn">📱 تواصل الآن — ${escHtml(b.phone)}</a>` : ''}
+      </div>`;
+    container.appendChild(slide);
+
+    if (dots) {
+      const dot = document.createElement('div');
+      dot.className = 'banner-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => showBannerSlide(i);
+      dots.appendChild(dot);
+    }
+  });
+
+  if (bannerInterval) clearInterval(bannerInterval);
+  if (bannerImages.length > 1) {
+    bannerInterval = setInterval(() => {
+      bannerCurrentIndex = (bannerCurrentIndex + 1) % bannerImages.length;
+      showBannerSlide(bannerCurrentIndex);
+    }, 5000);
+  }
+}
+
+function showBannerSlide(idx) {
+  bannerCurrentIndex = idx;
+  document.querySelectorAll('.banner-slide').forEach((s, i) => {
+    s.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.banner-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === idx);
+  });
+}
+
+// ==================== CATEGORIES ====================
+function selectCategory(cat) {
+  document.querySelectorAll('.cat-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.cat === cat);
+  });
+  showCategoryAnimation(cat);
+  // Search with category
+  document.getElementById('filterCat') && (document.getElementById('filterCat').value = cat);
+  showPage('search');
+  applyFilters();
+}
+
+function showCategoryAnimation(cat) {
+  const zone = document.getElementById('category-anim-content');
+  let html = '';
+  switch(cat) {
+    case 'cars':
+      html = `<div class="anim-car">
+        <div class="car-stars">${'<span class="car-star">⭐</span>'.repeat(5)}</div>
+        <div class="car-road"></div>
+        <div class="car-svg">🚗</div>
+      </div>`;
+      break;
+    case 'realestate':
+      html = `<div class="anim-real-estate">
+        <span class="key-float">🔑</span>
+        <div class="building-row">
+          <div class="building"></div><div class="building"></div><div class="building"></div>
+          <div class="building"></div><div class="building"></div>
+        </div>
+      </div>`;
+      break;
+    case 'electronics':
+      html = `<div class="anim-electronics">
+        <div class="circuit-line" style="top:30%;width:80%;left:10%;"></div>
+        <div class="circuit-line" style="top:60%;width:60%;left:20%;animation-delay:0.5s;"></div>
+        <div class="elec-icon" style="top:20%;right:20%;">💻</div>
+        <div class="elec-icon" style="top:40%;left:25%;animation-delay:0.7s;">📱</div>
+        <div class="elec-icon" style="top:50%;right:35%;animation-delay:1.2s;">🖥️</div>
+      </div>`;
+      break;
+    case 'furniture':
+      html = `<div class="anim-furniture">
+        <div class="furniture-icons">
+          <span>🛋️</span><span>🪑</span><span>🛏️</span>
+        </div>
+      </div>`;
+      break;
+    case 'jobs':
+      html = `<div class="anim-jobs">
+        <div class="job-card-anim"><div class="job-icon">💼</div><div class="job-title">وظيفة شاغرة</div></div>
+        <div class="job-card-anim"><div class="job-icon">🏢</div><div class="job-title">تقديم الآن</div></div>
+        <div class="job-card-anim"><div class="job-icon">📝</div><div class="job-title">فرص عمل</div></div>
+      </div>`;
+      break;
+    default:
+      html = `<div class="anim-default"><span>${getCatEmoji(cat)}</span><span>🔍</span><span>✨</span></div>`;
+  }
+  zone.style.opacity = '0';
+  setTimeout(() => {
+    zone.innerHTML = html;
+    zone.style.opacity = '1';
+  }, 300);
+}
+
+// ==================== SEARCH ====================
+async function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (q) {
+    document.getElementById('searchInput2') && (document.getElementById('searchInput2').value = q);
+    showPage('search');
+    await applyFilters(q);
+  }
+}
+
+async function applyFilters(overrideQuery) {
+  const container = document.getElementById('searchResults');
+  if (!container) return;
+  const q2 = document.getElementById('searchInput2')?.value.trim() || '';
+  const searchQ = (typeof overrideQuery === 'string' ? overrideQuery : '') || q2;
+  const city = document.getElementById('filterCity')?.value || '';
+  const cat = document.getElementById('filterCat')?.value || '';
+  const condition = document.getElementById('filterCondition')?.value || '';
+  const priceMin = parseFloat(document.getElementById('filterPriceMin')?.value) || 0;
+  const priceMax = parseFloat(document.getElementById('filterPriceMax')?.value) || Infinity;
+  const sort = document.getElementById('sortSelect')?.value || 'priority';
+
+  container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--gray-mid);">🔄 جاري البحث...</div>';
+  try {
+    const snap = await getDocs(query(collection(db, 'listings'), orderBy('createdAt', 'desc')));
+    let results = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    if (searchQ) results = results.filter(r =>
+      r.title?.toLowerCase().includes(searchQ.toLowerCase()) ||
+      r.description?.toLowerCase().includes(searchQ.toLowerCase()) ||
+      r.city?.toLowerCase().includes(searchQ.toLowerCase())
+    );
+    if (city) results = results.filter(r => r.city === city);
+    if (cat) results = results.filter(r => r.category === cat);
+    if (condition) results = results.filter(r => r.condition === condition);
+    results = results.filter(r => {
+      const p = parseFloat(r.price) || 0;
+      return p >= priceMin && p <= priceMax;
+    });
+
+    // Plan priority score: premium=3, featured=2, trader=1, free=0
+    const planScore = r => {
+      if (r.userPlan === 'premium') return 3;
+      if (r.featured) return 2;
+      if (r.userPlan === 'trader') return 1;
+      return 0;
+    };
+
+    if (sort === 'cheapest') {
+      results.sort((a, b) => (parseFloat(a.price)||0) - (parseFloat(b.price)||0));
+    } else if (sort === 'newest') {
+      // still keep plan priority within newest
+      results.sort((a, b) => {
+        const pd = planScore(b) - planScore(a);
+        if (pd !== 0) return pd;
+        const ta = a.createdAt?.seconds || 0, tb = b.createdAt?.seconds || 0;
+        return tb - ta;
+      });
+    } else {
+      // default: priority (premium > featured > trader > free)
+      results.sort((a, b) => planScore(b) - planScore(a));
+    }
+
+    document.getElementById('resultsCount').textContent = `${results.length} نتيجة`;
+
+    if (!results.length) {
+      container.innerHTML = '<div class="empty-state"><div class="big-icon">🔍</div><p>لا توجد نتائج</p><small>جرب مصطلح بحث مختلف</small></div>';
+      return;
+    }
+    container.innerHTML = '';
+    results.forEach((r, i) => container.innerHTML += buildListingCard(r.id, r, i * 0.04));
+  } catch(e) {
+    container.innerHTML = '<div class="empty-state"><div class="big-icon">⚠️</div><p>تعذر البحث</p></div>';
+  }
+}
+
+// ==================== LISTING DETAIL ====================
+async function openListing(id) {
+  showPage('listing');
+  const container = document.getElementById('listingDetailContent');
+  container.innerHTML = '<div style="text-align:center;padding:60px;color:var(--gray-mid);">🔄 جاري التحميل...</div>';
+  try {
+    const docRef = doc(db, 'listings', id);
+    const d = await getDoc(docRef);
+    if (!d.exists()) { container.innerHTML = '<div class="empty-state"><div class="big-icon">😢</div><p>الإعلان غير موجود</p></div>'; return; }
+    const data = d.data();
+    // Track view
+    try { await updateDoc(docRef, { views: increment(1) }); } catch(e) {}
+
+    // Get seller info
+    let sellerName = 'بائع', sellerCity = data.city || '', sellerVerified = false, sellerPlan = 'free';
+    try {
+      const usersSnap = await getDocs(query(collection(db, 'users'), where('uid', '==', data.userId)));
+      if (!usersSnap.empty) {
+        const sd = usersSnap.docs[0].data();
+        sellerName = sd.name || sellerName;
+        sellerCity = sd.city || sellerCity;
+        sellerVerified = sd.verified || false;
+        sellerPlan = sd.plan || 'free';
+      }
+    } catch(e) {}
+
+    const isPremiumSeller = sellerPlan === 'premium';
+    const isTraderSeller = sellerPlan === 'trader' || sellerPlan === 'premium';
+    const isOwner = currentUser && data.userId === currentUser.uid;
+    const images = data.images || [];
+    const thumbs = images.map((img, i) =>
+      `<div class="thumb ${i===0?'active':''}" onclick="changeMainImage('${img}',this)"><img src="${img}" alt="صورة ${i+1}"></div>`
+    ).join('');
+
+    const premiumSellerBox = isPremiumSeller ? `
+      <div class="premium-benefits-box">
+        <h4>⭐ تاجر بريميوم موثوق</h4>
+        <ul>
+          <li>✅ حساب موثق ومعتمد من الإدارة</li>
+          <li>✅ تاجر محترف بصفحة متجر ذهبية خاصة</li>
+          <li>✅ يمكنك زيارة متجره ومراسلته</li>
+        </ul>
+      </div>` : '';
+
+    // Owner controls vs buyer controls
+    const actionBtns = isOwner ? `
+      <button class="contact-btn msg-btn" onclick="showEditListing('${id}')">✏️ تعديل الإعلان</button>
+      <button class="contact-btn report-btn" onclick="deleteListing('${id}')">🗑️ حذف إعلاني</button>
+    ` : `
+      ${data.whatsapp ? `<button class="contact-btn wa-btn" onclick="window.open('https://wa.me/222${data.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent('أهلاً، رأيت إعلانك على مرصتك: '+data.title)}','_blank')">📱 تواصل عبر واتساب</button>` : ''}
+      ${data.phone ? `<button class="contact-btn call-btn" onclick="showToast('الرقم: ${escHtml(data.phone||data.whatsapp||'')}','success')">📞 اتصل الآن</button>` : ''}
+      <button class="contact-btn msg-btn" onclick="startMessage('${data.userId}','${id}','${escHtml(data.title)}')">💬 رسالة في الموقع</button>
+      <button class="contact-btn report-btn" onclick="reportListing('${id}')">🚨 الإبلاغ عن الإعلان</button>
+    `;
+
+    const storeBtn = isTraderSeller && data.userId ? `
+      <button class="contact-btn" style="background:linear-gradient(135deg,${isPremiumSeller?'var(--gold-dark),var(--gold-light)':'var(--green-bright),var(--green-light)'});color:${isPremiumSeller?'var(--dark)':'white'};margin-top:10px;" onclick="openStore('${data.userId}')">
+        ${isPremiumSeller?'⭐':'🏪'} زيارة المتجر
+      </button>` : '';
+
+    container.innerHTML = `
+      <div class="listing-detail-grid">
+        <div class="listing-images">
+          <div class="main-image" onclick="openLightbox('${images[0]||''}')">
+            ${images[0] ? `<img id="mainImg" src="${images[0]}" alt="${escHtml(data.title)}">` : `<div class="main-image-placeholder">${getCatEmoji(data.category)}</div>`}
+          </div>
+          ${images.length > 1 ? `<div class="thumb-strip">${thumbs}</div>` : ''}
+        </div>
+        <div class="listing-info">
+          ${data.featured || isPremiumSeller ? `<div class="verified-badge" style="${isPremiumSeller?'background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));color:var(--dark);':''} margin-bottom:10px;">${isPremiumSeller?'⭐ بريميوم':'⭐ مميز'}</div>` : ''}
+          <h1 class="listing-title">${escHtml(data.title)}</h1>
+          <div class="listing-price" style="${isPremiumSeller?'background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;':''}">${data.price ? Number(data.price).toLocaleString() + ' MRU' : 'السعر عند التواصل'}</div>
+          <div class="listing-meta">
+            <div class="meta-tag">📍 ${escHtml(data.city||'')}</div>
+            <div class="meta-tag">${data.condition==='new'?'✨ جديد':'🔧 مستعمل'}</div>
+            <div class="meta-tag">📂 ${getCatName(data.category)}</div>
+            <div class="meta-tag">👁️ ${(data.views||0)+1} مشاهدة</div>
+          </div>
+          <div class="listing-desc">${escHtml(data.description||'')}</div>
+          <div class="seller-box ${sellerVerified?'verified-seller':''}" style="${isPremiumSeller?'border-color:var(--gold);background:linear-gradient(135deg,rgba(197,162,39,0.1),rgba(15,92,66,0.2));':''}">
+            <div class="seller-name">
+              ${escHtml(sellerName)}
+              ${sellerVerified?'<span class="verified-badge">✓ موثق</span>':''}
+              ${isPremiumSeller?'<span class="premium-badge-nav">⭐ PREMIUM</span>':isTraderSeller?'<span class="premium-badge-nav" style="background:linear-gradient(135deg,var(--green-bright),var(--green-light));">🏪 تاجر</span>':''}
+            </div>
+            <div class="seller-info">📍 ${escHtml(sellerCity)}</div>
+          </div>
+          ${premiumSellerBox}
+          <div class="contact-btns">
+            ${actionBtns}
+            ${storeBtn}
+          </div>
+        </div>
+      </div>
+      <div class="similar-section">
+        <div class="section-header"><h2 class="section-title">إعلانات <span>مشابهة</span></h2></div>
+        <div class="listings-grid" id="similarListings">
+          <div style="color:var(--gray-mid);padding:20px;text-align:center;">جاري التحميل...</div>
+        </div>
+      </div>`;
+
+    // Load similar
+    loadSimilarListings(data.category, id);
+  } catch(e) {
+    container.innerHTML = `<div class="empty-state"><div class="big-icon">⚠️</div><p>تعذر تحميل الإعلان</p></div>`;
+  }
+}
+
+window.changeMainImage = function(src, el) {
+  const mainImg = document.getElementById('mainImg');
+  if (mainImg) mainImg.src = src;
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+};
+
+async function loadSimilarListings(category, excludeId) {
+  const container = document.getElementById('similarListings');
+  if (!container) return;
+  try {
+    const snap = await getDocs(query(collection(db, 'listings'), where('category', '==', category), orderBy('createdAt', 'desc')));
+    const results = snap.docs.filter(d => d.id !== excludeId).slice(0, 4);
+    if (!results.length) { container.innerHTML = '<div style="color:var(--gray-mid);padding:20px;">لا توجد إعلانات مشابهة</div>'; return; }
+    container.innerHTML = '';
+    results.forEach(d => container.innerHTML += buildListingCard(d.id, d.data()));
+  } catch(e) {}
+}
+
+async function reportListing(id) {
+  if (!currentUser) return showToast('يجب تسجيل الدخول للإبلاغ', 'error');
+  try {
+    await addDoc(collection(db, 'reports'), {
+      listingId: id, reporterId: currentUser.uid,
+      timestamp: serverTimestamp(), status: 'pending'
+    });
+    showToast('✅ تم إرسال البلاغ. شكراً لمساعدتك في تنظيف المنصة', 'success');
+  } catch(e) { showToast('حدث خطأ', 'error'); }
+}
+window.reportListing = reportListing;
+
+// ==================== POST LISTING ====================
+function handleImageUpload(event) {
+  const files = Array.from(event.target.files);
+  const max = currentUserData?.plan === 'free' ? 5 : 20;
+  if (files.length > max) return showToast(`الحد الأقصى ${max} صور`, 'error');
+  const preview = document.getElementById('uploadedImagesPreview');
+  preview.innerHTML = '';
+  uploadedImagesData = [];
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      uploadedImagesData.push(e.target.result);
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.className = 'uploaded-img';
+      preview.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function selectPostCat(el, cat) {
+  selectedPostCat = cat;
+  document.querySelectorAll('.cat-select-item').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+}
+
+async function doPost() {
+  if (!currentUser) { showPage('login'); return; }
+
+  const title = document.getElementById('postTitle').value.trim();
+  const desc = document.getElementById('postDesc').value.trim();
+  const price = document.getElementById('postPrice').value;
+  const city = document.getElementById('postCity').value;
+  const condition = document.getElementById('postCondition').value;
+  const whatsapp = document.getElementById('postWhatsapp').value.trim();
+  const plan = currentUserData?.plan || 'free';
+
+  if (!title) return showToast('❌ يرجى كتابة عنوان الإعلان', 'error');
+  if (!desc) return showToast('❌ يرجى كتابة وصف الإعلان', 'error');
+
+  // Check free plan limit
+  if (plan === 'free') {
+    try {
+      const mySnap = await getDocs(query(collection(db, 'listings'), where('userId', '==', currentUser.uid)));
+      if (mySnap.size >= 3) {
+        return showToast('وصلت الحد الأقصى 3 إعلانات للباقة المجانية', 'error');
+      }
+    } catch(e) { /* ignore quota check error, proceed */ }
+  }
+
+  const postBtn = document.querySelector('#page-post .post-card .submit-btn');
+  if (postBtn) { postBtn.disabled = true; postBtn.textContent = '⏳ جاري النشر...'; }
+
+  try {
+    // Try to save images as base64 directly in Firestore (avoid Storage permission issues)
+    // Images are stored inline as base64 - no Storage needed
+    const imageUrls = [...uploadedImagesData]; // base64 strings directly
+
+    const listingData = {
+      title,
+      description: desc,
+      price: parseFloat(price) || 0,
+      city: city || 'نواكشوط',
+      condition: condition || 'used',
+      whatsapp: whatsapp || currentUserData?.phone || '',
+      category: selectedPostCat || 'other',
+      userId: currentUser.uid,
+      userName: currentUserData?.name || currentUser.email.split('@')[0],
+      userPlan: plan,
+      images: imageUrls,
+      featured: false,
+      views: 0,
+      createdAt: serverTimestamp(),
+      status: 'active'
+    };
+
+    const docRef = await addDoc(collection(db, 'listings'), listingData);
+
+    showToast('✅ تم نشر إعلانك بنجاح! 🎉', 'success');
+
+    // Reset
+    document.getElementById('postTitle').value = '';
+    document.getElementById('postDesc').value = '';
+    document.getElementById('postPrice').value = '';
+    document.getElementById('postWhatsapp').value = '';
+    document.getElementById('uploadedImagesPreview').innerHTML = '';
+    uploadedImagesData = [];
+
+    setTimeout(() => openListing(docRef.id), 800);
+
+  } catch(e) {
+    console.error('Post error full:', e);
+    let errMsg = '❌ تعذر النشر. ';
+    if (e.code === 'permission-denied') {
+      errMsg += 'خطأ في صلاحيات Firebase — راجع Firestore Rules';
+    } else if (e.code === 'unavailable') {
+      errMsg += 'لا يوجد اتصال بالإنترنت';
+    } else {
+      errMsg += e.message || 'حاول مجدداً';
+    }
+    showToast(errMsg, 'error');
+  } finally {
+    if (postBtn) { postBtn.disabled = false; postBtn.textContent = '🚀 نشر الإعلان الآن'; }
+  }
+}
+
+function goToFeatured() {
+  window.open('https://wa.me/22248877092?text=أريد تمييز إعلاني على مرصتك - 100 MRU', '_blank');
+}
+
+// ==================== DASHBOARD ====================
+function loadDashboard() {
+  if (!currentUser) { showPage('login'); return; }
+  const name = currentUserData?.name || currentUser.email.split('@')[0];
+  const plan = currentUserData?.plan || 'free';
+  const verified = currentUserData?.verified || false;
+  document.getElementById('dashName').textContent = name;
+  document.getElementById('dashType').textContent = currentUserData?.type === 'trader' ? 'تاجر' : 'فرد';
+  const avatar = document.getElementById('dashAvatar');
+  if (plan === 'premium') avatar.classList.add('premium-avatar');
+  else avatar.classList.remove('premium-avatar');
+  const badges = document.getElementById('dashBadges');
+  badges.innerHTML = '';
+  if (verified) badges.innerHTML += '<span class="verified-badge">✓ موثق</span>';
+  if (plan === 'premium') badges.innerHTML += '<span class="premium-badge-nav">⭐ PREMIUM</span>';
+  if (plan === 'trader') badges.innerHTML += '<span class="premium-badge-nav" style="background:linear-gradient(135deg,var(--green-bright),var(--green-light));">🏪 تاجر</span>';
+
+  // Update subscription info tab
+  const subInfo = document.getElementById('subscriptionInfo');
+  if (subInfo) {
+    if (plan === 'premium') {
+      subInfo.style.border = '2px solid var(--gold)';
+      subInfo.style.background = 'linear-gradient(135deg,rgba(197,162,39,0.15),rgba(15,92,66,0.2))';
+      subInfo.innerHTML = `
+        <div style="font-size:3rem;animation:float 2s ease-in-out infinite;">⭐</div>
+        <div style="font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">باقة البريميوم</div>
+        <div style="color:var(--gray-mid);font-size:0.82rem;margin-top:5px;">2000 MRU/شهر — إعلانات غير محدودة + بانر + شارة ذهبية</div>
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">
+          <span style="background:rgba(245,197,24,0.15);border:1px solid rgba(245,197,24,0.4);padding:4px 10px;border-radius:12px;font-size:0.75rem;color:var(--gold);">✅ صفحة ذهبية</span>
+          <span style="background:rgba(245,197,24,0.15);border:1px solid rgba(245,197,24,0.4);padding:4px 10px;border-radius:12px;font-size:0.75rem;color:var(--gold);">✅ بانر غير محدود</span>
+          <span style="background:rgba(245,197,24,0.15);border:1px solid rgba(245,197,24,0.4);padding:4px 10px;border-radius:12px;font-size:0.75rem;color:var(--gold);">✅ ظهور في الرئيسية</span>
+        </div>`;
+    } else if (plan === 'trader') {
+      subInfo.style.border = '2px solid var(--green-bright)';
+      subInfo.innerHTML = `
+        <div style="font-size:3rem;">🏪</div>
+        <div style="font-size:1.2rem;font-weight:900;color:var(--green-light);">باقة التاجر</div>
+        <div style="color:var(--gray-mid);font-size:0.82rem;margin-top:5px;">800 MRU/شهر — إعلانات غير محدودة + توثيق</div>
+        <button class="nav-btn nav-btn-gold" style="margin-top:15px;" onclick="goCheckout('premium')">⬆️ ترقية لبريميوم</button>`;
+    } else {
+      subInfo.style.border = '1px solid rgba(26,138,96,0.3)';
+      subInfo.innerHTML = `
+        <div style="font-size:3rem;margin-bottom:10px;">🆓</div>
+        <div style="font-size:1.2rem;font-weight:700;">الباقة المجانية</div>
+        <div style="color:var(--gray-mid);font-size:0.85rem;margin-top:5px;">3 إعلانات نشطة</div>
+        <button class="nav-btn nav-btn-gold" style="margin-top:15px;" onclick="showPage('pricing')">ترقية الحساب ⬆️</button>`;
+    }
+  }
+
+  // Check notifications
+  checkUserNotifications();
+  loadMyListings();
+  loadDashMessages();
+}
+
+async function checkUserNotifications() {
+  if (!currentUser) return;
+  try {
+    const snap = await getDocs(query(
+      collection(db, 'notifications'),
+      where('userId', '==', currentUser.uid),
+      where('read', '==', false)
+    ));
+    for (const d of snap.docs) {
+      const data = d.data();
+      // Mark read first
+      await updateDoc(d.ref, { read: true });
+
+      if (data.type === 'subscription_approved') {
+        // Refresh user data from Firestore
+        const uSnap = await getDocs(query(collection(db, 'users'), where('uid','==', currentUser.uid)));
+        if (!uSnap.empty) {
+          currentUserData = { ...uSnap.docs[0].data(), _docId: uSnap.docs[0].id };
+          updateNavbar();
+          // Show rich congratulations modal
+          const planName = data.planName || 'الباقة المدفوعة';
+          const isPremium = data.plan === 'premium';
+          showModal(`
+            <div style="text-align:center;">
+              <div style="font-size:3.5rem;margin-bottom:10px;animation:float 2s ease-in-out infinite;">${isPremium ? '⭐' : '🏪'}</div>
+              <h2 style="margin-bottom:8px;background:linear-gradient(135deg,${isPremium?'var(--gold-dark),var(--gold-light)':'var(--green-bright),var(--green-light)'});-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.4rem;">
+                تم تفعيل ${planName}!
+              </h2>
+              <p style="color:var(--gray-mid);font-size:0.9rem;margin-bottom:16px;">
+                🎉 مبروك! يمكنك الآن الاستمتاع بجميع مميزات ${planName}
+              </p>
+              <div style="background:${isPremium?'rgba(197,162,39,0.1)':'rgba(26,138,96,0.1)'};border:1px solid ${isPremium?'var(--gold)':'var(--green-bright)'};border-radius:12px;padding:14px;text-align:right;margin-bottom:16px;">
+                ${isPremium ? `
+                  <div style="font-size:0.83rem;color:var(--gray-light);line-height:2;">
+                    ⭐ إعلانات مميزة غير محدودة<br>
+                    🔥 ظهور أولاً في الصفحة الرئيسية<br>
+                    🏆 تصميم ذهبي فاخر لحسابك<br>
+                    🏪 صفحة متجر ذهبية خاصة<br>
+                    📊 إحصائيات تفصيلية متقدمة
+                  </div>` : `
+                  <div style="font-size:0.83rem;color:var(--gray-light);line-height:2;">
+                    📦 إعلانات غير محدودة<br>
+                    ⭐ 3 إعلانات مميزة شهرياً<br>
+                    ✓ توثيق الحساب<br>
+                    🏪 صفحة متجر خاصة<br>
+                    📊 إحصائيات بسيطة
+                  </div>`}
+              </div>
+              <button onclick="closeModal();showPage('dashboard')" class="submit-btn">
+                🚀 ابدأ الاستمتاع بمميزاتك
+              </button>
+            </div>
+          `);
+        }
+      } else if (data.type === 'subscription_rejected') {
+        showToast(data.message || 'تم رفض طلب الاشتراك', 'error');
+      } else if (data.type === 'verification_approved') {
+        const uSnap = await getDocs(query(collection(db, 'users'), where('uid','==', currentUser.uid)));
+        if (!uSnap.empty) { currentUserData = uSnap.docs[0].data(); updateNavbar(); }
+        showToast('✅ تم توثيق حسابك! تظهر الآن علامة ✓ على إعلاناتك', 'success');
+      } else {
+        showToast(data.message, 'success');
+      }
+    }
+  } catch(e) { console.warn('checkUserNotifications:', e); }
+}
+
+// Real-time listener for user data changes (plan/verified updates)
+let userDataListener = null;
+function startUserDataListener(uid) {
+  if (userDataListener) { userDataListener(); userDataListener = null; }
+  try {
+    const q = query(collection(db, 'users'), where('uid', '==', uid));
+    userDataListener = onSnapshot(q, (snap) => {
+      if (!snap.empty) {
+        const newData = snap.docs[0].data();
+        const oldPlan = currentUserData?.plan;
+        currentUserData = { ...newData, _docId: snap.docs[0].id };
+        // If plan changed, update navbar silently
+        if (oldPlan && oldPlan !== newData.plan) {
+          updateNavbar();
+          showToast(`🎉 تم ترقية حسابك إلى ${newData.plan === 'premium' ? 'بريميوم ⭐' : 'تاجر 🏪'}!`, 'success');
+        }
+      }
+    });
+  } catch(e) { console.warn('userDataListener:', e); }
+}
+
+async function loadMyListings() {
+  if (!currentUser) return;
+  const grid = document.getElementById('myListingsGrid');
+  try {
+    const snap = await getDocs(query(collection(db, 'listings'), where('userId', '==', currentUser.uid), orderBy('createdAt', 'desc')));
+    document.getElementById('myActiveCount').textContent = snap.size;
+    let totalViews = 0;
+    if (!snap.empty) {
+      grid.innerHTML = '';
+      snap.docs.forEach(d => {
+        const data = d.data();
+        totalViews += data.views || 0;
+        grid.innerHTML += `
+          <div class="listing-card" style="position:relative;">
+            <div style="position:absolute;top:8px;left:8px;z-index:2;display:flex;gap:5px;">
+              <button class="admin-action-btn btn-delete" onclick="event.stopPropagation();deleteListing('${d.id}')">🗑️</button>
+              ${!data.featured ? `<button class="admin-action-btn btn-feature" onclick="event.stopPropagation();window.open('https://wa.me/22248877092?text=أريد تمييز إعلاني: ${encodeURIComponent(data.title)}','_blank')">⭐</button>` : ''}
+            </div>
+            ${buildListingCard(d.id, data)}
+          </div>`;
+      });
+    } else {
+      grid.innerHTML = '<div class="empty-state"><div class="big-icon">📋</div><p>لا توجد إعلانات</p><small onclick="showPage(\'post\')" style="cursor:pointer;color:var(--green-light);">انشر أول إعلان →</small></div>';
+    }
+    document.getElementById('myViewsTotal').textContent = totalViews;
+  } catch(e) {}
+}
+
+async function loadDashMessages() {
+  if (!currentUser) return;
+  const wrap = document.getElementById('dashMessagesWrap');
+  if (!wrap) return;
+  wrap.innerHTML = `
+    <div class="messages-list">
+      <div class="messages-list-header">المحادثات</div>
+      <div id="dashConvList"><div style="padding:20px;text-align:center;color:var(--gray-mid);font-size:0.85rem;">لا توجد رسائل</div></div>
+    </div>
+    <div class="chat-window" id="dashChatWin">
+      <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--gray-mid);">
+        <div style="text-align:center;"><div style="font-size:3rem;">💬</div><p>اختر محادثة</p></div>
+      </div>
+    </div>`;
+  document.getElementById('myMessagesCount').textContent = 0;
+  try {
+    const snap = await getDocs(query(collection(db, 'messages'), where('participants', 'array-contains', currentUser.uid)));
+    const convs = {};
+    snap.docs.forEach(d => {
+      const data = d.data();
+      const key = data.conversationId;
+      if (!convs[key] || data.timestamp > convs[key].timestamp) convs[key] = { id: d.id, ...data };
+    });
+    const convList = document.getElementById('dashConvList');
+    const convArr = Object.values(convs);
+    document.getElementById('myMessagesCount').textContent = convArr.length;
+    if (!convArr.length) return;
+    convList.innerHTML = '';
+    convArr.forEach(c => {
+      const otherId = c.participants?.find(p => p !== currentUser.uid) || '';
+      const div = document.createElement('div');
+      div.className = 'conversation-item';
+      div.innerHTML = `<div class="conv-avatar">👤</div><div class="conv-info"><div class="conv-name">${escHtml(c.listingTitle || 'محادثة')}</div><div class="conv-last">${escHtml(c.text||'')}</div></div>`;
+      div.onclick = () => openDashChat(c.conversationId, c.listingTitle);
+      convList.appendChild(div);
+    });
+  } catch(e) {}
+}
+
+async function openDashChat(convId, title) {
+  const win = document.getElementById('dashChatWin');
+  if (!win) return;
+  win.innerHTML = `
+    <div class="chat-header"><div><div style="font-weight:700;">${escHtml(title||'محادثة')}</div></div></div>
+    <div class="chat-messages" id="dashMsgs"></div>
+    <div class="chat-input-wrap">
+      <input type="text" class="chat-input" id="dashChatInput" placeholder="اكتب رسالة...">
+      <button class="chat-send" onclick="sendMessage('${convId}','dashChatInput','dashMsgs')">➤</button>
+    </div>`;
+  loadMessages(convId, 'dashMsgs');
+}
+
+// ==================== MESSAGES ====================
+async function startMessage(targetUserId, listingId, listingTitle) {
+  if (!currentUser) { showPage('login'); return; }
+  if (!targetUserId || targetUserId === currentUser.uid) return showToast('لا يمكنك مراسلة نفسك', 'error');
+  // Deterministic convId so both sides see same conversation
+  const convId = [currentUser.uid, targetUserId].sort().join('__') + '__' + listingId;
+  showModal(`
+    <h2>💬 تواصل مع البائع</h2>
+    <p style="margin-bottom:15px;color:var(--gray-mid);font-size:0.85rem;">حول: <strong>${escHtml(listingTitle)}</strong></p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+      <button onclick="closeModal();openDirectChat('${convId}','${targetUserId}','${escHtml(listingTitle)}')" class="submit-btn">💬 رسالة داخل الموقع</button>
+    </div>
+  `);
+}
+
+function openDirectChat(convId, targetId, title) {
+  closeModal();
+  showPage('messages');
+  setTimeout(() => {
+    const win = document.getElementById('mainChatWindow');
+    if (!win) return;
+    win.innerHTML = `
+      <div class="chat-header">
+        <div style="font-weight:700;font-size:0.95rem;">💬 ${escHtml(title||'محادثة')}</div>
+      </div>
+      <div class="chat-messages" id="mainMsgs" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;"></div>
+      <div class="chat-input-wrap">
+        <input type="text" class="chat-input" id="mainChatInput" placeholder="اكتب رسالتك هنا..."
+          onkeydown="if(event.key==='Enter'){event.preventDefault();sendMessage('${convId}','mainChatInput','mainMsgs','${targetId}','${escHtml(title||'')}');}">
+        <button class="chat-send" onclick="sendMessage('${convId}','mainChatInput','mainMsgs','${targetId}','${escHtml(title||'')}')">➤</button>
+      </div>`;
+    loadMessages(convId, 'mainMsgs', targetId, title);
+  }, 100);
+}
+window.openDirectChat = openDirectChat;
+
+// ==================== MESSAGES (REAL-TIME) ====================
+let activeMessageListener = null;
+
+function loadMessages(convId, containerId, targetId, title) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  if (activeMessageListener) { activeMessageListener(); activeMessageListener = null; }
+
+  try {
+    const q = query(
+      collection(db, 'messages'),
+      where('conversationId', '==', convId),
+      orderBy('timestamp', 'asc')
+    );
+    activeMessageListener = onSnapshot(q, (snap) => {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (snap.empty) {
+        el.innerHTML = '<div style="text-align:center;color:var(--gray-mid);padding:30px;font-size:0.85rem;">لا توجد رسائل — ابدأ المحادثة! 👋</div>';
+        return;
+      }
+      el.innerHTML = '';
+      snap.docs.forEach(d => {
+        const data = d.data();
+        const isMine = data.senderId === currentUser?.uid;
+        const t = data.timestamp?.toDate
+          ? data.timestamp.toDate().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})
+          : '';
+        el.innerHTML += `
+          <div style="display:flex;flex-direction:column;align-items:${isMine?'flex-end':'flex-start'};">
+            <div class="chat-msg ${isMine?'sent':'received'}" style="max-width:78%;">${escHtml(data.text)}</div>
+            <span style="font-size:0.62rem;color:var(--gray-mid);margin:2px 6px;">${t}</span>
+          </div>`;
+      });
+      el.scrollTop = el.scrollHeight;
+    }, (err) => {
+      console.error('Message listener error:', err);
+      const el = document.getElementById(containerId);
+      if (el) el.innerHTML = '<div style="color:#f88;padding:20px;text-align:center;">تعذر تحميل الرسائل — تحقق من Firestore Rules</div>';
+    });
+  } catch(e) {
+    console.error('loadMessages error:', e);
+  }
+}
+
+async function sendMessage(convId, inputId, containerId, targetId, title) {
+  if (!currentUser) return showToast('يجب تسجيل الدخول', 'error');
+  const input = document.getElementById(inputId);
+  const text = input?.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  // Build participants — always 2 valid UIDs
+  const parts = [currentUser.uid];
+  if (targetId && targetId !== currentUser.uid) parts.push(targetId);
+
+  try {
+    await addDoc(collection(db, 'messages'), {
+      conversationId: convId,
+      senderId: currentUser.uid,
+      senderName: currentUserData?.name || currentUser.email.split('@')[0],
+      text,
+      timestamp: serverTimestamp(),
+      participants: parts,
+      listingTitle: title || ''
+    });
+    // onSnapshot auto-updates UI
+  } catch(e) {
+    console.error('sendMessage error:', e);
+    showToast('تعذر الإرسال: ' + (e.message||''), 'error');
+    if (input) input.value = text;
+  }
+}
+
+// ==================== STORE PAGE ====================
+async function openStore(userId) {
+  showPage('store');
+  const container = document.getElementById('storeContent');
+  container.innerHTML = '<div style="text-align:center;padding:60px;color:var(--gray-mid);">🔄 جاري التحميل...</div>';
+  try {
+    // Get seller info
+    const uSnap = await getDocs(query(collection(db, 'users'), where('uid', '==', userId)));
+    if (uSnap.empty) { container.innerHTML = '<div class="empty-state"><div class="big-icon">😢</div><p>المتجر غير موجود</p></div>'; return; }
+    const seller = uSnap.docs[0].data();
+    const plan = seller.plan || 'free';
+    if (plan !== 'trader' && plan !== 'premium') {
+      container.innerHTML = '<div class="empty-state"><div class="big-icon">🔒</div><p>هذا المتجر غير متاح</p><small>صفحة المتجر متاحة لأصحاب باقة التاجر والبريميوم فقط</small></div>';
+      return;
+    }
+    const isPremium = plan === 'premium';
+    const name = seller.name || 'تاجر';
+    const initials = name.charAt(0).toUpperCase();
+    const memberYear = seller.createdAt?.toDate ? seller.createdAt.toDate().getFullYear() : 2026;
+
+    // Get listings
+    const lSnap = await getDocs(query(collection(db, 'listings'), where('userId', '==', userId), orderBy('createdAt','desc')));
+    const listings = lSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    // Build store URL for sharing
+    const storeUrl = `${window.location.href.split('?')[0]}?store=${userId}`;
+
+    container.innerHTML = `
+      <div class="store-header-card ${isPremium ? 'premium-header' : 'trader-header'}">
+        ${isPremium ? '<div class="gold-particle-1"></div><div class="gold-particle-2"></div><div class="gold-particle-3"></div>' : ''}
+        <div class="store-header-inner">
+          <div class="store-avatar-big ${isPremium ? 'premium-av' : ''}">${initials}</div>
+          <div class="store-info-block">
+            <div class="store-name-big ${isPremium ? 'gold-name' : ''}">
+              ${escHtml(name)}
+              ${seller.verified ? '<span class="verified-badge">✓ موثق</span>' : ''}
+              ${isPremium ? '<span class="premium-badge-nav">⭐ PREMIUM</span>' : '<span class="premium-badge-nav" style="background:linear-gradient(135deg,var(--green-bright),var(--green-light));">🏪 تاجر</span>'}
+            </div>
+            <div class="store-meta-row">
+              <span>📍 ${escHtml(seller.city || 'موريتانيا')}</span>
+              <span>📦 ${listings.length} إعلان</span>
+              <span>📅 عضو منذ ${memberYear}</span>
+            </div>
+            <div class="store-contact-row">
+              ${seller.phone ? `<a href="https://wa.me/222${seller.phone.replace(/\D/g,'')}" target="_blank" class="banner-wa-btn" style="font-size:0.82rem;padding:8px 16px;">📱 واتساب</a>` : ''}
+              ${seller.phone ? `<a href="tel:+222${seller.phone.replace(/\D/g,'')}" class="contact-btn call-btn" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;font-size:0.82rem;text-decoration:none;">📞 اتصال</a>` : ''}
+            </div>
+            <button class="store-copy-link" onclick="copyStoreLink('${escHtml(storeUrl)}')">🔗 نسخ رابط المتجر</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="store-tabs" id="storeTabs">
+        <button class="store-tab ${isPremium?'gold-tab':''} active" onclick="filterStoreListings('all',this)">الكل (${listings.length})</button>
+        ${[...new Set(listings.map(l=>l.category))].map(cat =>
+          `<button class="store-tab" onclick="filterStoreListings('${cat}',this)">${getCatEmoji(cat)} ${getCatName(cat)}</button>`
+        ).join('')}
+      </div>
+
+      <div class="listings-grid" id="storeListings">
+        ${listings.length ? listings.map((l,i) => buildListingCard(l.id, l, i*0.05)).join('') : '<div class="empty-state"><div class="big-icon">📋</div><p>لا توجد إعلانات بعد</p></div>'}
+      </div>`;
+
+    // Store all listings for filtering
+    window._storeListings = listings;
+  } catch(e) {
+    container.innerHTML = `<div class="empty-state"><div class="big-icon">⚠️</div><p>تعذر تحميل المتجر</p></div>`;
+  }
+}
+window.openStore = openStore;
+
+function filterStoreListings(cat, btn) {
+  document.querySelectorAll('.store-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('storeListings');
+  if (!grid || !window._storeListings) return;
+  const filtered = cat === 'all' ? window._storeListings : window._storeListings.filter(l => l.category === cat);
+  grid.innerHTML = filtered.length ? filtered.map((l,i) => buildListingCard(l.id, l, i*0.05)).join('') :
+    '<div class="empty-state"><div class="big-icon">📋</div><p>لا توجد إعلانات في هذه الفئة</p></div>';
+}
+window.filterStoreListings = filterStoreListings;
+
+function copyStoreLink(url) {
+  navigator.clipboard.writeText(url).then(() => showToast('✅ تم نسخ رابط المتجر!', 'success')).catch(() => {
+    showToast('الرابط: ' + url, 'success');
+  });
+}
+window.copyStoreLink = copyStoreLink;
+
+// Check if URL has ?store= param on load
+window.addEventListener('load', () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('store')) openStore(params.get('store'));
+});
+
+// ==================== EDIT LISTING ====================
+async function showEditListing(id) {
+  const d = await getDoc(doc(db, 'listings', id));
+  if (!d.exists()) return showToast('الإعلان غير موجود', 'error');
+  const data = d.data();
+  if (data.userId !== currentUser?.uid) return showToast('ليس لديك صلاحية', 'error');
+  showModal(`
+    <h2>✏️ تعديل الإعلان</h2>
+    <div class="form-group" style="margin-top:15px;">
+      <label class="form-label">العنوان</label>
+      <input type="text" class="form-input" id="editTitle" value="${escHtml(data.title||'')}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">الوصف</label>
+      <textarea class="form-input" id="editDesc" rows="3" style="resize:vertical;">${escHtml(data.description||'')}</textarea>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="form-group">
+        <label class="form-label">السعر (MRU)</label>
+        <input type="number" class="form-input" id="editPrice" value="${data.price||''}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">رقم الواتساب</label>
+        <input type="tel" class="form-input" id="editWhatsapp" value="${escHtml(data.whatsapp||'')}">
+      </div>
+    </div>
+    <button class="submit-btn" style="margin-top:10px;" onclick="saveEditListing('${id}')">💾 حفظ التعديلات</button>
+  `);
+}
+window.showEditListing = showEditListing;
+
+async function saveEditListing(id) {
+  const title = document.getElementById('editTitle')?.value.trim();
+  const desc = document.getElementById('editDesc')?.value.trim();
+  const price = document.getElementById('editPrice')?.value;
+  const whatsapp = document.getElementById('editWhatsapp')?.value.trim();
+  if (!title) return showToast('العنوان مطلوب', 'error');
+  try {
+    await updateDoc(doc(db, 'listings', id), {
+      title, description: desc, price: parseFloat(price)||0, whatsapp
+    });
+    showToast('✅ تم حفظ التعديلات', 'success');
+    closeModal();
+    openListing(id);
+  } catch(e) { showToast('خطأ: ' + e.message, 'error'); }
+}
+window.saveEditListing = saveEditListing;
+
+function switchDashTab(tab) {
+  document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.dash-nav li').forEach(li => li.classList.remove('active'));
+  document.getElementById('tab-' + tab)?.classList.add('active');
+  // Highlight the clicked nav item
+  if (window.event?.target) window.event.target.classList.add('active');
+}
+
+// ==================== VERIFY ====================
+function previewVerifyImg(event, previewId, areaId) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const preview = document.getElementById(previewId);
+    const area = document.getElementById(areaId);
+    if (preview) {
+      preview.innerHTML = `<div style="position:relative;margin-top:8px;">
+        <img src="${e.target.result}" style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;border:2px solid var(--green-bright);">
+        <div style="position:absolute;top:6px;right:6px;background:var(--green-bright);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;">✓</div>
+      </div>`;
+    }
+    if (area) area.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+window.previewVerifyImg = previewVerifyImg;
+
+async function submitVerification() {
+  if (!currentUser) return showPage('login');
+  const address = document.getElementById('verifyAddress').value.trim();
+  if (!address) return showToast('يرجى إدخال عنوان المحل أو النشاط', 'error');
+
+  const idFile = document.getElementById('idImage').files[0];
+  const selfieFile = document.getElementById('selfieImage').files[0];
+  if (!idFile) return showToast('يرجى رفع صورة بطاقة الهوية', 'error');
+  if (!selfieFile) return showToast('يرجى رفع صورة شخصية (سيلفي)', 'error');
+
+  const btn = document.querySelector('#page-verify .submit-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الإرسال...'; }
+
+  try {
+    // Read all images as base64
+    const readFile = (file) => new Promise((res) => {
+      if (!file) return res('');
+      const r = new FileReader();
+      r.onload = (e) => res(e.target.result);
+      r.readAsDataURL(file);
+    });
+
+    const [idData, selfieData, tradeData, shopData] = await Promise.all([
+      readFile(idFile),
+      readFile(selfieFile),
+      readFile(document.getElementById('tradeReg').files[0]),
+      readFile(document.getElementById('shopImage').files[0])
+    ]);
+
+    await addDoc(collection(db, 'verificationRequests'), {
+      userId: currentUser.uid,
+      name: currentUserData?.name || '',
+      email: currentUser.email,
+      phone: currentUserData?.phone || '',
+      address,
+      idImage: idData,
+      selfieImage: selfieData,
+      tradeRegImage: tradeData,
+      shopImage: shopData,
+      status: 'pending',
+      createdAt: serverTimestamp()
+    });
+
+    showToast('✅ تم إرسال طلب التوثيق بنجاح! سيتم مراجعته خلال 24-48 ساعة', 'success');
+    setTimeout(() => showPage('dashboard'), 1500);
+  } catch(e) {
+    showToast('❌ حدث خطأ: ' + (e.message || 'تحقق من الاتصال'), 'error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '📤 إرسال طلب التوثيق'; }
+  }
+}
+
+// ==================== ADMIN ====================
+function loadAdminPanel() {
+  if (currentUser?.email !== ADMIN_EMAIL) { showPage('home'); return; }
+  updateAdminStats();
+  loadAdminListings();
+  loadAdminUsers();
+  loadAdminBanners();
+  loadVerificationRequests();
+  loadReports();
+  loadSubscriptionRequests();
+}
+
+async function loadSubscriptionRequests() {
+  const container = document.getElementById('subscriptionRequestsList');
+  if (!container) return;
+  try {
+    const snap = await getDocs(query(collection(db, 'subscriptionRequests'), orderBy('createdAt','desc')));
+    if (!snap.size) { container.innerHTML = '<div style="color:var(--gray-mid);text-align:center;padding:30px;">لا توجد طلبات اشتراك</div>'; return; }
+    container.innerHTML = '';
+    snap.docs.forEach(d => {
+      const data = d.data();
+      const isPremium = data.plan === 'premium';
+      container.innerHTML += `
+        <div style="background:var(--dark-card);border:1px solid ${isPremium ? 'var(--gold)' : 'rgba(26,138,96,0.4)'};border-radius:14px;padding:18px;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div style="width:42px;height:42px;border-radius:50%;background:${isPremium ? 'linear-gradient(135deg,var(--gold-dark),var(--gold-light))' : 'linear-gradient(135deg,var(--green-bright),var(--green-light))'};display:flex;align-items:center;justify-content:center;font-size:1.3rem;">
+              ${isPremium ? '⭐' : '🏪'}
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;">${escHtml(data.userName||'')} <span style="font-size:0.75rem;color:var(--gray-mid);">(${escHtml(data.userEmail||'')})</span></div>
+              <div style="font-size:0.8rem;color:${isPremium ? 'var(--gold)' : 'var(--green-light)'};">${escHtml(data.planName||'')} — ${escHtml(data.planPrice||'')}</div>
+            </div>
+            <div style="margin-right:auto;background:${data.status==='approved'?'rgba(26,138,96,0.3)':data.status==='rejected'?'rgba(255,50,50,0.2)':'rgba(255,165,0,0.2)'};color:${data.status==='approved'?'var(--green-light)':data.status==='rejected'?'#ff8080':'orange'};padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:700;">
+              ${data.status==='approved'?'✅ مفعّل':data.status==='rejected'?'❌ مرفوض':'⏳ معلق'}
+            </div>
+          </div>
+          ${data.userPhone ? `<div style="font-size:0.8rem;color:var(--gray-mid);margin-bottom:10px;">📱 ${escHtml(data.userPhone)}</div>` : ''}
+          ${data.status === 'pending' ? `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="admin-action-btn btn-approve" onclick="approveSubscription('${d.id}','${data.userId}','${data.plan}','${escHtml(data.planName)}')">✅ قبول وتفعيل</button>
+            <button class="admin-action-btn btn-delete" onclick="rejectSubscription('${d.id}','${data.userId}')">❌ رفض</button>
+            ${data.userPhone ? `<a href="https://wa.me/222${data.userPhone.replace(/\D/g,'')}" target="_blank" class="admin-action-btn btn-feature" style="text-decoration:none;">📱 واتساب</a>` : ''}
+          </div>` : ''}
+        </div>`;
+    });
+  } catch(e) { container.innerHTML = '<div style="color:var(--gray-mid);text-align:center;padding:30px;">خطأ في التحميل</div>'; }
+}
+window.loadSubscriptionRequests = loadSubscriptionRequests;
+
+async function approveSubscription(reqId, userId, plan, planName) {
+  try {
+    await updateDoc(doc(db, 'subscriptionRequests', reqId), { status: 'approved', approvedAt: serverTimestamp() });
+    // Update user plan
+    const usersSnap = await getDocs(query(collection(db, 'users'), where('uid', '==', userId)));
+    if (!usersSnap.empty) {
+      await updateDoc(usersSnap.docs[0].ref, { plan, verified: true, planActivatedAt: serverTimestamp() });
+    }
+    // Notify user via internal notification
+    await addDoc(collection(db, 'notifications'), {
+      userId, type: 'subscription_approved', plan, planName,
+      message: `🎉 تهانينا! تم تفعيل ${planName} بنجاح. استمتع بجميع المميزات الآن!`,
+      read: false, createdAt: serverTimestamp()
+    });
+    showToast(`✅ تم تفعيل ${planName} للمستخدم`, 'success');
+    loadSubscriptionRequests();
+    loadAdminUsers();
+  } catch(e) { showToast('خطأ: ' + e.message, 'error'); }
+}
+window.approveSubscription = approveSubscription;
+
+async function rejectSubscription(reqId, userId) {
+  try {
+    await updateDoc(doc(db, 'subscriptionRequests', reqId), { status: 'rejected', rejectedAt: serverTimestamp() });
+    await addDoc(collection(db, 'notifications'), {
+      userId, type: 'subscription_rejected',
+      message: 'عذراً، تعذر تفعيل اشتراكك. تواصل مع الإدارة للمساعدة.',
+      read: false, createdAt: serverTimestamp()
+    });
+    showToast('تم رفض الطلب', 'success');
+    loadSubscriptionRequests();
+  } catch(e) { showToast('خطأ', 'error'); }
+}
+window.rejectSubscription = rejectSubscription;
+
+async function updateAdminStats() {
+  try {
+    const [l, u, v, r] = await Promise.all([
+      getDocs(collection(db, 'listings')),
+      getDocs(collection(db, 'users')),
+      getDocs(collection(db, 'pageVisits')),
+      getDocs(query(collection(db, 'reports'), where('status', '==', 'pending')))
+    ]);
+    document.getElementById('adminStatListings').textContent = l.size;
+    document.getElementById('adminStatUsers').textContent = u.size;
+    document.getElementById('adminStatVisits').textContent = v.size;
+    document.getElementById('adminStatReports').textContent = r.size;
+  } catch(e) {}
+}
+
+async function loadAdminListings() {
+  const tbody = document.getElementById('adminListingsBody');
+  try {
+    const snap = await getDocs(query(collection(db, 'listings'), orderBy('createdAt', 'desc')));
+    if (!snap.size) return;
+    tbody.innerHTML = '';
+    snap.docs.forEach(d => {
+      const data = d.data();
+      tbody.innerHTML += `<tr>
+        <td>${escHtml(data.title?.substring(0,30) || '')}</td>
+        <td>${getCatName(data.category)}</td>
+        <td>${escHtml(data.city || '')}</td>
+        <td>${escHtml(data.userName || '')}</td>
+        <td>${data.featured ? '<span style="color:var(--gold);">⭐ مميز</span>' : '<span style="color:var(--gray-mid);">عادي</span>'}</td>
+        <td>
+          <button class="admin-action-btn btn-feature" onclick="featureListing('${d.id}',${!data.featured})">${data.featured ? 'إلغاء التمييز' : 'تمييز ⭐'}</button>
+          <button class="admin-action-btn btn-delete" onclick="deleteListing('${d.id}')">حذف</button>
+        </td>
+      </tr>`;
+    });
+  } catch(e) {}
+}
+
+async function loadAdminUsers() {
+  const tbody = document.getElementById('adminUsersBody');
+  try {
+    const snap = await getDocs(collection(db, 'users'));
+    if (!snap.size) return;
+    tbody.innerHTML = '';
+    snap.docs.forEach(d => {
+      const data = d.data();
+      tbody.innerHTML += `<tr>
+        <td>${escHtml(data.name || '')}</td>
+        <td>${escHtml(data.email || '')}</td>
+        <td>${data.type === 'trader' ? 'تاجر' : 'فرد'}</td>
+        <td>${data.verified ? '<span class="verified-badge">✓ موثق</span>' : '<span style="color:var(--gray-mid);">غير موثق</span>'}</td>
+        <td>
+          ${!data.verified ? `<button class="admin-action-btn btn-approve" onclick="verifyUser('${d.id}')">توثيق ✓</button>` : ''}
+          <button class="admin-action-btn btn-delete" onclick="deleteUserAdmin('${d.id}')">حذف</button>
+        </td>
+      </tr>`;
+    });
+  } catch(e) {}
+}
+
+async function loadAdminBanners() {
+  try {
+    const snap = await getDocs(query(collection(db, 'banners'), orderBy('createdAt', 'desc')));
+    bannerImages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    document.getElementById('bannerCount').textContent = bannerImages.length;
+    const list = document.getElementById('adminBannerList');
+    if (!bannerImages.length) {
+      list.innerHTML = '<div style="color:var(--gray-mid);padding:20px;text-align:center;">لا توجد بانرات بعد</div>';
+      return;
+    }
+    list.innerHTML = '';
+    bannerImages.forEach(b => {
+      list.innerHTML += `
+        <div class="banner-preview-item">
+          ${b.imageUrl ? `<img src="${b.imageUrl}" alt="${b.title||''}">` : '<div style="height:140px;background:linear-gradient(135deg,var(--green-deep),var(--green-main));display:flex;align-items:center;justify-content:center;font-size:3rem;">📢</div>'}
+          <div class="bpi-info">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:4px;">${escHtml(b.title||'')}</div>
+            <div class="bpi-desc">${escHtml(b.description||'')}</div>
+            <div class="bpi-phone">${b.phone ? '📱 '+b.phone : ''}</div>
+          </div>
+          <button class="banner-del-btn" onclick="deleteBanner('${b.id}')">✕</button>
+        </div>`;
+    });
+  } catch(e) {}
+}
+
+async function loadVerificationRequests() {
+  const container = document.getElementById('verifyRequestsList');
+  if (!container) return;
+  try {
+    const snap = await getDocs(query(collection(db, 'verificationRequests'), orderBy('createdAt','desc')));
+    if (!snap.size) { container.innerHTML = '<div style="color:var(--gray-mid);text-align:center;padding:30px;">لا توجد طلبات توثيق</div>'; return; }
+    container.innerHTML = '';
+    snap.docs.forEach(d => {
+      const data = d.data();
+      const isPending = data.status === 'pending';
+      container.innerHTML += `
+        <div style="background:var(--dark-card);border:1px solid rgba(26,138,96,0.35);border-radius:14px;padding:18px;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font-weight:700;">${escHtml(data.name||'')} <span style="font-size:0.75rem;color:var(--gray-mid);">${escHtml(data.email||'')}</span></div>
+              <div style="font-size:0.8rem;color:var(--gray-mid);">📍 ${escHtml(data.address||'')}</div>
+              ${data.phone ? `<div style="font-size:0.8rem;color:var(--gray-mid);">📱 ${escHtml(data.phone)}</div>` : ''}
+            </div>
+            <span style="background:${isPending?'rgba(255,165,0,0.2)':data.status==='approved'?'rgba(26,138,96,0.3)':'rgba(255,50,50,0.2)'};color:${isPending?'orange':data.status==='approved'?'var(--green-light)':'#ff8080'};padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:700;">
+              ${isPending?'⏳ معلق':data.status==='approved'?'✅ مقبول':'❌ مرفوض'}
+            </span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:12px;">
+            ${data.idImage?`<div><div style="font-size:0.68rem;color:var(--gray-mid);margin-bottom:3px;">🪪 الهوية</div><img src="${data.idImage}" style="width:100%;height:85px;object-fit:cover;border-radius:8px;border:1px solid rgba(26,138,96,0.4);cursor:pointer;" onclick="openLightbox('${data.idImage}')"></div>`:''}
+            ${data.selfieImage?`<div><div style="font-size:0.68rem;color:var(--gray-mid);margin-bottom:3px;">🤳 سيلفي</div><img src="${data.selfieImage}" style="width:100%;height:85px;object-fit:cover;border-radius:8px;border:1px solid rgba(26,138,96,0.4);cursor:pointer;" onclick="openLightbox('${data.selfieImage}')"></div>`:''}
+            ${data.tradeRegImage?`<div><div style="font-size:0.68rem;color:var(--gray-mid);margin-bottom:3px;">📋 سجل تجاري</div><img src="${data.tradeRegImage}" style="width:100%;height:85px;object-fit:cover;border-radius:8px;border:1px solid rgba(26,138,96,0.4);cursor:pointer;" onclick="openLightbox('${data.tradeRegImage}')"></div>`:''}
+            ${data.shopImage?`<div><div style="font-size:0.68rem;color:var(--gray-mid);margin-bottom:3px;">🏪 المحل</div><img src="${data.shopImage}" style="width:100%;height:85px;object-fit:cover;border-radius:8px;border:1px solid rgba(26,138,96,0.4);cursor:pointer;" onclick="openLightbox('${data.shopImage}')"></div>`:''}
+          </div>
+          ${isPending?`<div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="admin-action-btn btn-approve" onclick="approveVerification('${d.id}','${data.userId}')">✅ قبول التوثيق</button>
+            <button class="admin-action-btn btn-delete" onclick="rejectVerification('${d.id}')">❌ رفض</button>
+          </div>`:''}
+        </div>`;
+    });
+  } catch(e) { container.innerHTML = '<div style="color:var(--gray-mid);text-align:center;padding:30px;">خطأ في التحميل</div>'; }
+}
+
+async function loadReports() {
+  const container = document.getElementById('reportsList');
+  try {
+    const snap = await getDocs(query(collection(db, 'reports'), where('status', '==', 'pending')));
+    if (!snap.size) { container.innerHTML = '<div style="color:var(--gray-mid);text-align:center;padding:30px;">لا توجد بلاغات</div>'; return; }
+    container.innerHTML = '';
+    snap.docs.forEach(d => {
+      const data = d.data();
+      container.innerHTML += `
+        <div style="background:var(--dark-card);border:1px solid rgba(255,100,100,0.3);border-radius:12px;padding:15px;margin-bottom:12px;">
+          <div style="font-size:0.85rem;color:var(--gray-mid);">إعلان: ${data.listingId}</div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="admin-action-btn btn-delete" onclick="deleteListing('${data.listingId}');deleteReport('${d.id}')">🗑️ حذف الإعلان</button>
+            <button class="admin-action-btn btn-approve" onclick="deleteReport('${d.id}')">✅ تجاهل البلاغ</button>
+          </div>
+        </div>`;
+    });
+  } catch(e) {}
+}
+
+function previewBannerImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    bannerImageData = e.target.result;
+    document.getElementById('bannerImagePreview').innerHTML =
+      `<img src="${e.target.result}" style="width:100%;height:120px;object-fit:cover;border-radius:8px;">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function addBanner() {
+  const title = document.getElementById('bannerTitle').value.trim();
+  const phone = document.getElementById('bannerPhone').value.trim();
+  const desc = document.getElementById('bannerDesc').value.trim();
+  if (!title) return showToast('يرجى إدخال عنوان البانر', 'error');
+
+  const addBtn = document.querySelector('.banner-add-form .submit-btn');
+  if (addBtn) { addBtn.disabled = true; addBtn.textContent = '⏳ جاري النشر...'; }
+
+  try {
+    // Store image as base64 directly — no Firebase Storage needed
+    const imageUrl = bannerImageData || '';
+
+    await addDoc(collection(db, 'banners'), {
+      title,
+      phone: phone || '',
+      description: desc || '',
+      imageUrl,
+      active: true,
+      createdAt: serverTimestamp()
+    });
+
+    showToast('✅ تم نشر البانر بنجاح! يظهر الآن للجميع 🎉', 'success');
+
+    document.getElementById('bannerTitle').value = '';
+    document.getElementById('bannerPhone').value = '';
+    document.getElementById('bannerDesc').value = '';
+    document.getElementById('bannerImagePreview').innerHTML = '';
+    bannerImageData = null;
+
+    await loadAdminBanners();
+    await loadBanners();
+
+  } catch(e) {
+    console.error('addBanner error:', e);
+    let errMsg = '❌ تعذر نشر البانر. ';
+    if (e.code === 'permission-denied') {
+      errMsg += 'مشكلة في صلاحيات Firestore — راجع Rules';
+    } else {
+      errMsg += e.message || 'تحقق من الاتصال';
+    }
+    showToast(errMsg, 'error');
+  } finally {
+    if (addBtn) { addBtn.disabled = false; addBtn.textContent = 'إضافة البانر'; }
+  }
+}
+
+async function deleteBanner(id) {
+  try {
+    await deleteDoc(doc(db, 'banners', id));
+    showToast('تم حذف البانر', 'success');
+    loadAdminBanners();
+    loadBanners();
+  } catch(e) { showToast('حدث خطأ', 'error'); }
+}
+
+async function deleteListing(id) {
+  if (!confirm('هل أنت متأكد من حذف هذا الإعلان؟')) return;
+  try {
+    await deleteDoc(doc(db, 'listings', id));
+    showToast('تم حذف الإعلان', 'success');
+    loadAdminListings();
+    loadMyListings();
+    loadHomePage();
+  } catch(e) { showToast('حدث خطأ', 'error'); }
+}
+
+async function featureListing(id, featured) {
+  try {
+    await updateDoc(doc(db, 'listings', id), { featured });
+    showToast(featured ? '⭐ تم تمييز الإعلان' : 'تم إلغاء تمييز الإعلان', 'success');
+    loadAdminListings();
+    loadHomePage();
+  } catch(e) { showToast('حدث خطأ', 'error'); }
+}
+
+async function approveVerification(reqId, userId) {
+  try {
+    await updateDoc(doc(db, 'verificationRequests', reqId), { status: 'approved', approvedAt: serverTimestamp() });
+    const usersSnap = await getDocs(query(collection(db, 'users'), where('uid', '==', userId)));
+    if (!usersSnap.empty) await updateDoc(usersSnap.docs[0].ref, { verified: true });
+    // Send notification to user
+    await addDoc(collection(db, 'notifications'), {
+      userId, type: 'verification_approved',
+      message: '✅ تم توثيق حسابك بنجاح! ستظهر علامة ✓ على إعلاناتك.',
+      read: false, createdAt: serverTimestamp()
+    });
+    showToast('✅ تم قبول التوثيق وإشعار المستخدم', 'success');
+    loadVerificationRequests();
+    loadAdminUsers();
+  } catch(e) { showToast('خطأ: ' + e.message, 'error'); }
+}
+
+async function rejectVerification(reqId) {
+  try {
+    await updateDoc(doc(db, 'verificationRequests', reqId), { status: 'rejected' });
+    showToast('❌ تم رفض طلب التوثيق', 'success');
+    loadVerificationRequests();
+  } catch(e) {}
+}
+
+async function deleteUserAdmin(docId) {
+  if (!confirm('هل أنت متأكد من حذف هذا المستخدم؟')) return;
+  try {
+    await deleteDoc(doc(db, 'users', docId));
+    showToast('تم حذف المستخدم', 'success');
+    loadAdminUsers();
+  } catch(e) { showToast('حدث خطأ', 'error'); }
+}
+
+async function verifyUser(docId) {
+  try {
+    await updateDoc(doc(db, 'users', docId), { verified: true });
+    showToast('✅ تم توثيق الحساب', 'success');
+    loadAdminUsers();
+  } catch(e) {}
+}
+window.verifyUser = verifyUser;
+
+async function deleteReport(id) {
+  try {
+    await updateDoc(doc(db, 'reports', id), { status: 'resolved' });
+    loadReports();
+  } catch(e) {}
+}
+
+function switchAdminTab(tab, btnEl) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  const panel = document.getElementById('admin-' + tab);
+  if (panel) panel.classList.add('active');
+  if (btnEl) btnEl.classList.add('active');
+  else { const ev = window.event; if (ev && ev.target) ev.target.classList.add('active'); }
+}
+window.switchAdminTab = switchAdminTab;
+
+// ==================== SETTINGS PANEL ====================
+function openSettings() {
+  const panel = document.getElementById('settings-panel');
+  if (!panel) return;
+  // Update content based on auth state
+  const userInfo = document.getElementById('settingsUserInfo');
+  const logoutBtn = document.getElementById('settingsLogoutBtn');
+  const loginBtns = document.getElementById('settingsLoginBtns');
+  const siDash = document.getElementById('si-dashboard');
+  const siVerify = document.getElementById('si-verify');
+  const siAdmin = document.getElementById('si-admin-link');
+
+  if (currentUser) {
+    const name = currentUserData?.name || currentUser.email.split('@')[0];
+    const plan = currentUserData?.plan || 'free';
+    const planLabels = { free:'مجاني', trader:'تاجر', premium:'بريميوم ⭐' };
+    document.getElementById('settingsName').textContent = name;
+    document.getElementById('settingsEmail').textContent = currentUser.email;
+    document.getElementById('settingsPlan').innerHTML =
+      `<span style="background:${plan==='premium'?'linear-gradient(135deg,var(--gold-dark),var(--gold-light))':plan==='trader'?'linear-gradient(135deg,var(--green-bright),var(--green-light))':'rgba(26,138,96,0.3)'};color:${plan==='premium'||plan==='trader'?'var(--dark)':'var(--green-light)'};padding:2px 10px;border-radius:12px;font-size:0.75rem;font-weight:700;">${planLabels[plan]||plan}</span>`;
+    userInfo.style.display = 'block';
+    logoutBtn.style.display = 'block';
+    loginBtns.style.display = 'none';
+    if (siDash) siDash.style.display = 'block';
+    if (siVerify) siVerify.style.display = 'block';
+    if (siAdmin) siAdmin.style.display = currentUser.email === ADMIN_EMAIL ? 'block' : 'none';
+  } else {
+    userInfo.style.display = 'none';
+    logoutBtn.style.display = 'none';
+    loginBtns.style.display = 'flex';
+    if (siDash) siDash.style.display = 'none';
+    if (siVerify) siVerify.style.display = 'none';
+    if (siAdmin) siAdmin.style.display = 'none';
+  }
+  panel.classList.add('open');
+}
+
+function closeSettings() {
+  const panel = document.getElementById('settings-panel');
+  if (panel) panel.classList.remove('open');
+}
+window.openSettings = openSettings;
+window.closeSettings = closeSettings;
+
+// Close settings on backdrop click
+document.getElementById('settings-panel')?.addEventListener('click', function(e) {
+  if (e.target === this) closeSettings();
+});
+
+// ==================== CHECKOUT ====================
+let currentCheckoutPlan = '';
+
+function goCheckout(plan) {
+  if (!currentUser) { showPage('login'); return; }
+  currentCheckoutPlan = plan;
+
+  const plans = {
+    trader: {
+      name: 'باقة التاجر',
+      price: '800 MRU/شهر',
+      color: 'linear-gradient(135deg,var(--green-bright),var(--green-light))',
+      icon: '🏪',
+      features: ['✅ إعلانات غير محدودة','✅ 3 إعلانات مميزة/شهر','✅ توثيق الحساب ✓','✅ صفحة متجر خاصة','✅ صور غير محدودة لكل إعلان','✅ بانر إعلاني: صورتان/يوم']
+    },
+    premium: {
+      name: 'باقة البريميوم',
+      price: '2000 MRU/شهر',
+      color: 'linear-gradient(135deg,var(--gold-dark),var(--gold-light))',
+      icon: '⭐',
+      features: ['✅ إعلانات + بانر غير محدود','✅ إعلانات مميزة غير محدودة','✅ شارة ذهبية على كل إعلان','✅ صفحة متجر فاخرة ذهبية','✅ ظهور أولاً في الرئيسية','✅ أولوية في دعم الإدارة','✅ إحصائيات تفصيلية متقدمة']
+    }
+  };
+
+  const p = plans[plan];
+  if (!p) return;
+
+  const planBox = document.getElementById('checkoutPlan');
+  if (planBox) {
+    planBox.style.background = p.color;
+    planBox.style.color = plan === 'premium' ? 'var(--dark)' : 'white';
+    planBox.innerHTML = `<div style="font-size:2rem;">${p.icon}</div>
+      <div style="font-size:1.2rem;font-weight:900;margin:4px 0;">${p.name}</div>
+      <div style="font-size:1.5rem;font-weight:700;">${p.price}</div>`;
+  }
+
+  const featBox = document.getElementById('checkoutFeatures');
+  if (featBox) {
+    featBox.innerHTML = '<div style="font-size:0.85rem;font-weight:700;margin-bottom:8px;color:var(--green-light);">ما ستحصل عليه:</div>' +
+      p.features.map(f => `<div style="font-size:0.82rem;padding:3px 0;color:var(--gray-light);">${f}</div>`).join('');
+  }
+
+  const waLink = document.getElementById('checkoutWaLink');
+  if (waLink) {
+    waLink.href = `https://wa.me/22248877092?text=${encodeURIComponent('أريد الاشتراك في ' + p.name + ' - ' + p.price)}`;
+  }
+
+  showPage('checkout');
+}
+
+async function confirmSubscriptionRequest() {
+  if (!currentUser) return showPage('login');
+  const btn = document.querySelector('#page-checkout .submit-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري إرسال الطلب...'; }
+
+  const plans = {
+    trader: { name: 'باقة التاجر', price: '800 MRU/شهر' },
+    premium: { name: 'باقة البريميوم', price: '2000 MRU/شهر' }
+  };
+  const p = plans[currentCheckoutPlan] || { name: currentCheckoutPlan, price: '' };
+
+  try {
+    await addDoc(collection(db, 'subscriptionRequests'), {
+      userId: currentUser.uid,
+      userName: currentUserData?.name || '',
+      userEmail: currentUser.email,
+      userPhone: currentUserData?.phone || '',
+      plan: currentCheckoutPlan,
+      planName: p.name,
+      planPrice: p.price,
+      status: 'pending',
+      createdAt: serverTimestamp()
+    });
+
+    showToast('✅ تم إرسال طلب اشتراكك! سيتواصل معك المشرف قريباً لتفعيله', 'success');
+    // Show confirmation modal
+    showModal(`
+      <div style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:12px;">🎉</div>
+        <h2 style="margin-bottom:10px;">تم استلام طلبك!</h2>
+        <p style="color:var(--gray-mid);font-size:0.9rem;margin-bottom:16px;">
+          طلب الاشتراك في <strong style="color:var(--green-light);">${p.name}</strong> وصل للمشرف.<br>
+          سيتواصل معك لتأكيد الدفع وتفعيل باقتك.
+        </p>
+        <a href="https://wa.me/22248877092?text=${encodeURIComponent('أرسلت طلب الاشتراك في '+p.name+' - رجاء التفعيل')}" target="_blank"
+          style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:white;padding:10px 22px;border-radius:25px;text-decoration:none;font-weight:700;font-size:0.9rem;margin-bottom:12px;">
+          📱 تواصل الآن عبر واتساب
+        </a>
+        <br>
+        <button onclick="closeModal();showPage('dashboard')" style="background:transparent;border:1px solid rgba(255,255,255,0.2);color:var(--gray-mid);padding:8px 20px;border-radius:20px;cursor:pointer;font-family:Cairo,sans-serif;margin-top:8px;">
+          العودة للحساب
+        </button>
+      </div>
+    `);
+  } catch(e) {
+    showToast('❌ حدث خطأ: ' + (e.message || ''), 'error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '✅ تأكيد طلب الاشتراك'; }
+  }
+}
+window.confirmSubscriptionRequest = confirmSubscriptionRequest;
+
+function selectPayment(method) {
+  document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+  document.getElementById('pay' + method.charAt(0).toUpperCase() + method.slice(1))?.classList.add('selected');
+}
+
+// ==================== LANGUAGE ====================
+const translations = {
+  ar: {
+    search_placeholder: 'ابحث عن سيارة، شقة، هاتف...',
+    hero_title: 'مرصتك 🇲🇷',
+    hero_sub: 'سوقك في لبنتك — البيع والشراء في موريتانيا',
+    cats_title: 'تصفح حسب الفئة',
+    latest: 'أحدث الإعلانات',
+    login: 'تسجيل الدخول',
+    register: 'إنشاء حساب',
+    add_listing: '+ أضف إعلانك',
+    stat_listings: 'إعلان نشط',
+    stat_users: 'مستخدم مسجل',
+    stat_visits: 'زيارة اليوم'
+  },
+  fr: {
+    search_placeholder: 'Chercher une voiture, appartement, téléphone...',
+    hero_title: 'Marstak 🇲🇷',
+    hero_sub: 'Votre marché en Mauritanie — Achetez et Vendez',
+    cats_title: 'Parcourir par catégorie',
+    latest: 'Dernières annonces',
+    login: 'Se connecter',
+    register: 'Créer un compte',
+    add_listing: '+ Publier annonce',
+    stat_listings: 'annonce active',
+    stat_users: 'utilisateur inscrit',
+    stat_visits: 'visite aujourd\'hui'
+  }
+};
+let currentLang = 'ar';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b => { if(b.textContent.trim().includes(lang==='ar'?'ع':'FR')) b.classList.add('active'); });
+
+  const t = translations[lang] || translations.ar;
+  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = dir;
+  document.documentElement.lang = lang;
+
+  const si = document.getElementById('searchInput');
+  if (si) si.placeholder = t.search_placeholder;
+  const si2 = document.getElementById('searchInput2');
+  if (si2) si2.placeholder = t.search_placeholder;
+
+  const heroTitle = document.querySelector('.hero-title');
+  if (heroTitle) heroTitle.textContent = t.hero_title;
+  const heroSub = document.querySelector('.hero-sub');
+  if (heroSub) heroSub.textContent = t.hero_sub;
+  const catsTitle = document.querySelector('.categories-title');
+  if (catsTitle) catsTitle.textContent = t.cats_title;
+
+  // Update navbar buttons text
+  const btnLogin = document.getElementById('btn-login');
+  if (btnLogin) btnLogin.textContent = t.login;
+  const btnRegister = document.getElementById('btn-register');
+  if (btnRegister) btnRegister.textContent = t.register;
+
+  showToast(lang === 'fr' ? '🇫🇷 Version française activée' : '🇸🇦 تم التحويل للعربية', 'success');
+}
+
+// ==================== UTILITIES ====================
+function showToast(msg, type = 'success') {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = `show ${type}`;
+  setTimeout(() => toast.className = '', 3500);
+}
+
+function showModal(html) {
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+function openLightbox(src) {
+  if (!src) return;
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('active');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+function getCatEmoji(cat) {
+  const m = { cars:'🚗', realestate:'🏠', electronics:'📱', furniture:'🛋️', jobs:'💼', clothes:'👗', animals:'🐄', services:'🔧', other:'📦' };
+  return m[cat] || '📦';
+}
+
+function getCatName(cat) {
+  const m = { cars:'سيارات', realestate:'عقارات', electronics:'إلكترونيات', furniture:'أثاث', jobs:'وظائف', clothes:'ملابس', animals:'حيوانات', services:'خدمات', other:'أخرى' };
+  return m[cat] || 'أخرى';
+}
+
+function timeAgo(timestamp) {
+  if (!timestamp) return '';
+  const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+  const seconds = Math.floor((new Date() - date) / 1000);
+  if (seconds < 60) return 'الآن';
+  if (seconds < 3600) return `منذ ${Math.floor(seconds/60)} دقيقة`;
+  if (seconds < 86400) return `منذ ${Math.floor(seconds/3600)} ساعة`;
+  if (seconds < 2592000) return `منذ ${Math.floor(seconds/86400)} يوم`;
+  return `منذ ${Math.floor(seconds/2592000)} شهر`;
+}
+
+function escHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function dataURLtoBlob(dataURL) {
+  const arr = dataURL.split(','); const mime = arr[0].match(/:(.*?);/)[1];
+  const bstr = atob(arr[1]); let n = bstr.length; const u8arr = new Uint8Array(n);
+  while(n--) u8arr[n] = bstr.charCodeAt(n);
+  return new Blob([u8arr], { type: mime });
+}
+
+// ==================== INIT ====================
+loadHomePage();
+// Track anonymous visit
+try { addDoc(collection(db, 'pageVisits'), { page: 'home', timestamp: serverTimestamp(), uid: null }); } catch(e) {}
+
+</script>
+</body>
+</html>
